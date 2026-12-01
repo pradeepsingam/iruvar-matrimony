@@ -1,0 +1,142 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { verifyEmailSchema } from "@/schemas/auth"
+import { verifyEmailOtpAction, resendOtpAction } from "@/actions/auth"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { useSearchParams } from "next/navigation"
+
+type VerifyEmailFormValues = z.infer<typeof verifyEmailSchema>
+
+export function VerifyEmailForm() {
+  const searchParams = useSearchParams()
+  const defaultEmail = searchParams.get('email') || ''
+
+  const [error, setError] = useState<string | null>(null)
+  const [successMsg, setSuccessMsg] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+  
+  // Cooldown for resend
+  const [cooldown, setCooldown] = useState(0)
+
+  useEffect(() => {
+    if (cooldown > 0) {
+      const timer = setTimeout(() => setCooldown(cooldown - 1), 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [cooldown])
+  
+  const { register, handleSubmit, formState: { errors } } = useForm<VerifyEmailFormValues>({
+    resolver: zodResolver(verifyEmailSchema),
+    defaultValues: {
+      email: defaultEmail
+    }
+  })
+
+  const onSubmit = async (data: VerifyEmailFormValues) => {
+    setIsLoading(true)
+    setError(null)
+    setSuccessMsg(null)
+    
+    const formData = new FormData()
+    formData.append("email", data.email)
+    formData.append("otp", data.otp)
+    
+    const result = await verifyEmailOtpAction(formData)
+    
+    if (result.error) {
+      setError(result.error)
+      setIsLoading(false)
+    } else {
+      window.location.href = "/onboarding"
+    }
+  }
+
+  const handleResend = async () => {
+    if (!defaultEmail) {
+      setError("Please ensure your email is correct before resending.")
+      return
+    }
+    setCooldown(60) // 60s cooldown
+    setSuccessMsg(null)
+    setError(null)
+
+    const result = await resendOtpAction(defaultEmail)
+    if (result.error) {
+      setError(result.error)
+    } else {
+      setSuccessMsg("A new verification code has been sent.")
+    }
+  }
+
+  const maskedEmail = defaultEmail 
+    ? defaultEmail.replace(/^(.)(.*)(.@.*)$/, (_, a, b, c) => a + b.replace(/./g, '*') + c)
+    : "your email"
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="text-center">
+        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">
+          Verify your email
+        </h2>
+        <p className="mt-2 text-sm text-[var(--color-muted-text)]">
+          We've sent a verification code to <span className="font-semibold text-black">{maskedEmail}</span>
+        </p>
+      </div>
+
+      {error && (
+        <div className="p-3 text-sm text-[var(--color-primary)] bg-red-50 border border-red-200 rounded-md">
+          {error}
+        </div>
+      )}
+
+      {successMsg && (
+        <div className="p-3 text-sm text-green-800 bg-green-50 border border-green-200 rounded-md">
+          {successMsg}
+        </div>
+      )}
+
+      <div className="space-y-4">
+        {/* Hidden email input for the form data if we just want to submit it securely */}
+        <input type="hidden" {...register("email")} />
+        
+        <div className="space-y-2">
+          <Label htmlFor="otp">Verification Code</Label>
+          <Input 
+            id="otp" 
+            type="text" 
+            inputMode="numeric"
+            maxLength={10}
+            placeholder="Enter code"
+            className="text-center text-lg tracking-[0.3em] font-mono"
+            {...register("otp")} 
+          />
+          {errors.otp && (
+            <p className="text-xs text-[var(--color-primary)]">{errors.otp.message}</p>
+          )}
+        </div>
+      </div>
+
+      <Button type="submit" className="w-full" disabled={isLoading}>
+        {isLoading ? "Verifying..." : "Verify Code"}
+      </Button>
+
+      <div className="text-center">
+        <Button 
+          type="button" 
+          variant="ghost" 
+          size="sm"
+          onClick={handleResend}
+          disabled={cooldown > 0}
+        >
+          {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend verification code"}
+        </Button>
+      </div>
+    </form>
+  )
+}

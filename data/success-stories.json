@@ -1,0 +1,50 @@
+[
+  {
+    "id": "11111111-2222-3333-4444-555555555551",
+    "heading": "Karthik & Meera - A Bond Across Oceans",
+    "description": "How two professionals living in London and Colombo found mutual respect, cultural harmony, and timeless companionship on Iruvar.",
+    "contents": "As busy professionals living abroad, we always wondered if we would meet someone who shared our core Tamil values and understood the delicate balance between modern ambition and traditional heritage.\n\nWhen Meera's brother suggested Iruvar, we were initially hesitant. But Iruvar's rigorous identity verification gave both our families complete peace of mind. Our first conversation lasted over four hours, talking about everything from classical Carnatic music to our careers in fintech.\n\nWithin six months, our families met in Colombo for the formal Nitchayathartham, followed by an intimate, joyful temple wedding surrounded by our closest elders and lifelong friends. We are forever grateful to Iruvar for building a trusted platform where genuine bonds flourish.",
+    "photos": [
+      {
+        "id": "photo-seed-1",
+        "key": "success-stories/seed/karthik-meera-1.jpg",
+        "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+        "name": "wedding-ceremony.jpg",
+        "size": 524288,
+        "type": "image/jpeg"
+      },
+      {
+        "id": "photo-seed-2",
+        "key": "success-stories/seed/karthik-meera-2.jpg",
+        "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+        "name": "celebration-portrait.jpg",
+        "size": 612400,
+        "type": "image/jpeg"
+      }
+    ],
+    "published_date": "2026-08-15",
+    "is_hidden": false,
+    "created_at": "2026-08-15T10:00:00.000Z",
+    "updated_at": "2026-08-15T10:00:00.000Z"
+  },
+  {
+    "id": "11111111-2222-3333-4444-555555555552",
+    "heading": "Dharshan & Priyadharshini - Two Hearts, One Journey",
+    "description": "Their shared dedication to healthcare, mutual respect, and horoscope harmony brought two families together with immense joy.",
+    "contents": "Our journey began when Dharshan sent an interest on Iruvar. Both of our families hold traditional customs in high esteem, so horoscope compatibility was our parents' primary prerequisite. With Iruvar's private and verified horoscope feature, our family astrologer could review the details directly with total transparency.\n\nFrom the very first meeting, our values aligned effortlessly. We both believe in family warmth, lifelong learning, and contributing back to our community. Our wedding took place in Jaffna with blessings from all our elders.\n\nThank you to Iruvar for offering a matrimonial experience that respects our culture while embracing modern convenience.",
+    "photos": [
+      {
+        "id": "photo-seed-3",
+        "key": "success-stories/seed/dharshan-priya-1.jpg",
+        "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+        "name": "mandapam-rituals.jpg",
+        "size": 490120,
+        "type": "image/jpeg"
+      }
+    ],
+    "published_date": "2026-09-02",
+    "is_hidden": false,
+    "created_at": "2026-09-02T14:30:00.000Z",
+    "updated_at": "2026-09-02T14:30:00.000Z"
+  }
+]

@@ -1,0 +1,24 @@
+import { bindings, defineConfig, defineWorker } from "cf/config";
+import { config } from "dotenv";
+
+config({ path: ".env.local" });
+
+export default defineConfig({
+  worker: defineWorker({
+    name: "iruvar-production",
+    entrypoint: "vinext/server/fetch-handler",
+    compatibilityDate: "2024-09-28",
+    compatibilityFlags: ["nodejs_compat"],
+    assets: { notFoundHandling: "none" },
+    env: {
+      ASSETS: bindings.assets(),
+      NEXT_PUBLIC_SITE_URL: bindings.text(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+      NEXT_PUBLIC_SUPABASE_URL: bindings.text(process.env.NEXT_PUBLIC_SUPABASE_URL || ""),
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: bindings.text(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ""),
+      // Set service-role, email, and R2 credentials as Iruvar Worker secrets.
+      MEDIA_BUCKET: bindings.text(process.env.MEDIA_BUCKET || "iruvar-media"),
+      SECURE_BUCKET: bindings.text(process.env.SECURE_BUCKET || "iruvar-secure"),
+      R2_ACCOUNT_ID: bindings.text(process.env.R2_ACCOUNT_ID || ""),
+    },
+  }),
+});
