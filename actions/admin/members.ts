@@ -5,8 +5,6 @@ import { requireAdmin, requirePermission } from "@/lib/permissions"
 import { revalidatePath } from "next/cache"
 import { getFeaturedProfileIds, setProfileHomepageStatus, isProfileFeatured } from "@/lib/featured-profiles"
 import { deleteFromR2 } from "@/lib/r2"
-import { sendEmail } from "@/lib/email"
-import { profileApprovedEmailHtml } from "@/lib/email-templates"
 
 export async function approveProfile(profileId: string, notes: string) {
   const auth = await requireAdmin()
@@ -53,47 +51,12 @@ export async function approveProfile(profileId: string, notes: string) {
     })
   ])
 
-  // Tell the member their profile is live (approval succeeds even if the email fails)
-  await sendApprovalEmail(profileId)
+  // The profile trigger queues approval and new-match notifications atomically.
 
   revalidatePath('/admin/members')
   revalidatePath(`/admin/members/${profileId}`)
   revalidatePath('/admin/verification')
   return { success: true }
-}
-
-async function sendApprovalEmail(profileId: string) {
-  try {
-    const supabase = createAdminClient()
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('public_id, first_name, owner_user_id, profile_private(contact_email)')
-      .eq('id', profileId)
-      .single()
-    if (!profile) return
-
-    let to: string | null = null
-    if (profile.owner_user_id) {
-      const { data } = await supabase.auth.admin.getUserById(profile.owner_user_id)
-      to = data.user?.email ?? null
-    }
-    if (!to) {
-      const priv = Array.isArray(profile.profile_private) ? profile.profile_private[0] : profile.profile_private
-      to = (priv as { contact_email?: string | null } | null)?.contact_email ?? null
-    }
-    if (!to) return
-
-    const res = await sendEmail({
-      to,
-      subject: 'Your profile is approved - Iruvar',
-      html: profileApprovedEmailHtml({ firstName: profile.first_name, publicId: profile.public_id }),
-      type: 'profile_approved',
-      relatedEntityId: profileId,
-    })
-    if (res.error) console.error('Failed to send approval email:', res.error)
-  } catch (err) {
-    console.error('Failed to send approval email:', err)
-  }
 }
 
 export async function rejectProfile(profileId: string, reason: string) {

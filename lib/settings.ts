@@ -22,7 +22,7 @@ export type SiteSettings = z.infer<typeof siteSettingsSchema>
 
 // Matches what the site showed before settings were editable
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  support_email: "support@iruvar.example",
+  support_email: "support@iruvar.lk",
   support_phone: "",
   whatsapp_number: "",
   office_hours: "Monday - Friday, 9:00 AM - 5:00 PM (IST)",

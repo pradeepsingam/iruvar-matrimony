@@ -1,9 +1,13 @@
 import { getMemberProfile } from "@/lib/member-auth"
 import { ChangePasswordForm } from "@/components/forms/change-password-form"
+import { createClient } from "@/lib/supabase/server"
+import { EmailPreferencesForm } from "@/components/member/email-preferences-form"
 import { Settings } from "lucide-react"
 
 export default async function MemberSettingsPage() {
   const { user } = await getMemberProfile()
+  const db = await createClient()
+  const { data: preferences } = await db.from("member_notification_preferences").select("match_emails,interest_emails").eq("user_id", user.id).maybeSingle()
 
   return (
     <div className="p-6 md:p-8 max-w-3xl mx-auto space-y-6">
@@ -17,6 +21,7 @@ export default async function MemberSettingsPage() {
         </div>
       </div>
 
+      <EmailPreferencesForm matchEmails={preferences?.match_emails !== false} interestEmails={preferences?.interest_emails !== false} />
       <ChangePasswordForm />
     </div>
   )

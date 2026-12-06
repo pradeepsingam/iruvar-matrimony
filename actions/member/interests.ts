@@ -3,7 +3,6 @@
 import { requireVerifiedMember } from "@/lib/member-auth"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
-import { sendEmail } from "@/lib/email"
 import { revalidatePath } from "next/cache"
 
 
@@ -53,58 +52,7 @@ export async function expressInterest(receiverProfileId: string) {
 
   if (error) return { error: error.message }
 
-  // Get receiver email
-  const { data: receiverPrivate } = await supabaseAdmin.from('profile_private').select('contact_email').eq('profile_id', receiverProfileId).single()
-  const receiverEmail = receiverPrivate?.contact_email
-
-  // 1. Send Email to Member B
-  if (receiverEmail) {
-    await sendEmail({
-      to: receiverEmail,
-      subject: "Someone has expressed interest in your Iruvar profile",
-      html: `
-        <div style="font-family: sans-serif; color: #333;">
-          <h2>Good news!</h2>
-          <p>A verified Iruvar member has expressed interest in your profile.</p>
-          <p>Please contact the Iruvar support team to proceed and learn more about this match.</p>
-          <br/>
-          <p>Best regards,</p>
-          <p>The Iruvar Team</p>
-        </div>
-      `,
-      type: 'interest_received_member',
-      relatedEntityId: interest.id
-    })
-  }
-
-  // 2. Send Email to Admin (We'll use a dummy admin email or from env, or log it)
-  await sendEmail({
-    to: 'admin@iruvar.example', // In production, route to actual admin
-    subject: `New Interest: ${sender.public_id} -> ${receiver.public_id}`,
-    html: `
-      <div style="font-family: sans-serif; color: #333;">
-        <h2>New Interest Submitted</h2>
-        <p><strong>Sender:</strong> ${sender.first_name} ${sender.last_name} (${sender.public_id})</p>
-        <p><strong>Receiver:</strong> ${receiver.first_name} ${receiver.last_name} (${receiver.public_id})</p>
-        <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
-        <p><a href="${process.env.NEXT_PUBLIC_SITE_URL}/admin/interests">Review in Admin Dashboard</a></p>
-      </div>
-    `,
-    type: 'interest_received_admin',
-    relatedEntityId: interest.id
-  })
-
-  // 3. Create notification for Member B
-  const { data: receiverAuth } = await supabaseAdmin.from('profiles').select('owner_user_id').eq('id', receiverProfileId).single()
-  if (receiverAuth?.owner_user_id) {
-    await supabaseAdmin.from('notifications').insert({
-      user_id: receiverAuth.owner_user_id,
-      type: 'interest_received',
-      title: 'New Interest Received',
-      body: 'A member has expressed interest in your profile. Contact support for details.',
-      related_entity_id: interest.id
-    })
-  }
+  // Notifications are queued by the interests trigger in the same transaction.
 
   revalidatePath('/member/dashboard')
   revalidatePath('/member/matches')

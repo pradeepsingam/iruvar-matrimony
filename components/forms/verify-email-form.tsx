@@ -90,13 +90,13 @@ export function VerifyEmailForm() {
       </div>
 
       {error && (
-        <div className="p-3 text-sm text-[var(--color-primary)] bg-red-50 border border-red-200 rounded-md">
+        <div role="alert" className="p-3 text-sm text-[var(--color-primary)] bg-red-50 border border-red-200 rounded-md">
           {error}
         </div>
       )}
 
       {successMsg && (
-        <div className="p-3 text-sm text-green-800 bg-green-50 border border-green-200 rounded-md">
+        <div role="status" className="p-3 text-sm text-green-800 bg-green-50 border border-green-200 rounded-md">
           {successMsg}
         </div>
       )}
@@ -111,6 +111,7 @@ export function VerifyEmailForm() {
             id="otp" 
             type="text" 
             inputMode="numeric"
+            autoComplete="one-time-code"
             maxLength={10}
             placeholder="Enter code"
             className="text-center text-lg tracking-[0.3em] font-mono"

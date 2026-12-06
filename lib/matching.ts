@@ -111,6 +111,30 @@ export function scoreCandidate(prefs: PartnerPreferences | null, candidate: Matc
 
 const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ? v[0] ?? null : v ?? null)
 
+export function toMatchCandidate(row: any): MatchCandidate {
+  const photos = (row.profile_photos ?? []).filter((ph: any) => ph.visibility !== "hidden")
+  const photo = photos.find((ph: any) => ph.is_primary) ?? photos[0]
+  return {
+      profile_id: row.id,
+      public_id: row.public_id,
+      first_name: row.first_name,
+      last_name: row.last_name,
+      gender: row.gender,
+      date_of_birth: row.date_of_birth,
+      height_cm: row.height_cm,
+      marital_status: row.marital_status,
+      religion_id: row.religion_id,
+      community_id: row.community_id,
+      current_country: row.current_country,
+      current_district: row.current_district,
+      current_city: row.current_city,
+      qualification_level: one(row.profile_education)?.qualification_level ?? null,
+      occupation: one(row.profile_employment)?.occupation ?? null,
+      photo_object_key: photo?.object_key ?? null,
+    }
+
+}
+
 /**
  * Ranked matches for a profile: verified, active, searchable members of the
  * opposite gender, best score first. Returns only fields safe to show members.
@@ -144,26 +168,7 @@ export async function getProfileMatches(profileId: string, { limit = 12, offset 
 
   let hasPreferences = false
   const scored: ProfileMatch[] = (rows ?? []).map((r: any) => {
-    const photos = (r.profile_photos ?? []).filter((ph: any) => ph.visibility !== "hidden")
-    const photo = photos.find((ph: any) => ph.is_primary) ?? photos[0]
-    const candidate: MatchCandidate = {
-      profile_id: r.id,
-      public_id: r.public_id,
-      first_name: r.first_name,
-      last_name: r.last_name,
-      gender: r.gender,
-      date_of_birth: r.date_of_birth,
-      height_cm: r.height_cm,
-      marital_status: r.marital_status,
-      religion_id: r.religion_id,
-      community_id: r.community_id,
-      current_country: r.current_country,
-      current_district: r.current_district,
-      current_city: r.current_city,
-      qualification_level: one(r.profile_education)?.qualification_level ?? null,
-      occupation: one(r.profile_employment)?.occupation ?? null,
-      photo_object_key: photo?.object_key ?? null,
-    }
+    const candidate = toMatchCandidate(r)
     const { hasPreferences: h, ...score } = scoreCandidate(prefs as PartnerPreferences | null, candidate)
     hasPreferences = hasPreferences || h
     return { ...candidate, ...score }

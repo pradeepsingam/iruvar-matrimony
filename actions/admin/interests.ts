@@ -1,17 +1,18 @@
 "use server"
 
-import { requireAdmin } from "@/lib/permissions"
+import { requirePermission } from "@/lib/permissions"
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { revalidatePath } from "next/cache"
 
 export async function updateInterestStatus(interestId: string, status: string, notes?: string) {
-  const auth = await requireAdmin()
+  const auth = await requirePermission("interests.manage")
   if (!auth) return { error: "Unauthorized" }
   const supabaseAdmin = createSupabaseClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   )
 
+  if (!["pending", "contacted", "accepted", "declined", "rejected", "closed"].includes(status)) return { error: "Invalid interest status" }
   const updates: any = { status }
   
   if (status === 'contacted') updates.contacted_at = new Date().toISOString()

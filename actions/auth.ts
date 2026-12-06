@@ -3,8 +3,6 @@
 import { createClient } from "@/lib/supabase/server"
 import { loginSchema, registerSchema, verifyEmailSchema, forgotPasswordSchema, resetPasswordSchema, changePasswordSchema } from "@/schemas/auth"
 import { verifyTurnstile } from "@/lib/turnstile"
-import { sendEmail } from "@/lib/email"
-import { otpEmailHtml, newRegistrationEmailHtml } from "@/lib/email-templates"
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { getSiteSettings } from "@/lib/settings"
 
@@ -57,65 +55,19 @@ export async function registerAction(formData: FormData) {
     return { error: "Invalid form data" }
   }
 
-  try {
-    const supabaseAdmin = createSupabaseClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    )
-
-    const userMetadata: Record<string, any> = {}
-    if (profileCreatedFor) userMetadata.profile_created_for = profileCreatedFor
-    if (gender) userMetadata.gender = gender
-
-    const { data, error } = await supabaseAdmin.auth.admin.generateLink({
-      type: 'signup',
-      email: parsed.data.email,
-      password: parsed.data.password,
-      options: Object.keys(userMetadata).length > 0 ? { data: userMetadata } : undefined
-    })
-
-    if (error) {
-      return { error: error.message }
-    }
-
-    const otp = data.properties?.email_otp
-
-    if (otp) {
-      const emailRes = await sendEmail({
-        to: parsed.data.email,
-        subject: 'Verify Your Email Address - Iruvar',
-        html: otpEmailHtml(otp),
-        type: 'signup'
-      })
-
-      if (emailRes.error) {
-        console.error("Failed to send OTP email:", emailRes.error)
-        return { error: `Failed to deliver verification email: ${emailRes.error}` }
-      }
-    } else {
-      return { error: "Failed to generate verification code. Please try again." }
-    }
-
-    // Let the team know about the new sign-up; never block registration on it
-    const notify = await sendEmail({
-      to: process.env.ADMIN_NOTIFY_EMAIL || "support@iruvar.example",
-      subject: `New registration: ${parsed.data.email} - Iruvar`,
-      html: newRegistrationEmailHtml({
-        email: parsed.data.email,
-        profileCreatedFor,
-        gender,
-        registeredAt: new Date(),
-      }),
-      type: 'admin_new_registration',
-      relatedEntityId: data.user?.id,
-    })
-    if (notify.error) console.error("Failed to send new-registration notice:", notify.error)
-
-    return { success: true, email: parsed.data.email }
-  } catch (err: any) {
-    console.error("Register Error:", err)
-    return { error: err.message || "An unexpected error occurred" }
+  const supabase = await createClient()
+  const { data, error } = await supabase.auth.signUp({
+    email: parsed.data.email,
+    password: parsed.data.password,
+    options: { data: { profile_created_for: profileCreatedFor, gender } },
+  })
+  if (error) return { error: error.message }
+  // Confirmation must be enabled on the Auth project. Never silently bypass OTP.
+  if (data.session) {
+    await supabase.auth.signOut({ scope: "local" })
+    return { error: "Email confirmation is not enabled. Please contact support." }
   }
+  return { success: true, email: parsed.data.email }
 }
 
 export async function verifyEmailOtpAction(formData: FormData) {
@@ -129,26 +81,17 @@ export async function verifyEmailOtpAction(formData: FormData) {
     return { error: parsed.error.issues[0]?.message || "Invalid OTP format" }
   }
 
-  let { data, error } = await supabase.auth.verifyOtp({
+  const { data, error } = await supabase.auth.verifyOtp({
     email: parsed.data.email,
     token: parsed.data.otp,
     type: 'signup',
   })
 
-  // Fallback to magiclink if the OTP was generated via resend
-  if (error) {
-    const retry = await supabase.auth.verifyOtp({
-      email: parsed.data.email,
-      token: parsed.data.otp,
-      type: 'magiclink',
-    })
-    data = retry.data;
-    error = retry.error;
-  }
-
   if (error) {
     return { error: error.message }
   }
+
+  if (!data.user || !data.session) return { error: 'Your verification session could not be started. Please try again.' }
 
   // OTP is valid. Now we must ensure the draft profile exists.
   if (data.user) {
@@ -161,7 +104,7 @@ export async function verifyEmailOtpAction(formData: FormData) {
     const userMeta = data.user.user_metadata || {}
     // If no profile exists, create a draft
     if (profileError && profileError.code === 'PGRST116') {
-      await supabase.from('profiles').insert({
+      const { error: draftError } = await supabase.from('profiles').insert({
         owner_user_id: data.user.id,
         profile_created_for: userMeta.profile_created_for || null,
         gender: userMeta.gender || null,
@@ -169,11 +112,15 @@ export async function verifyEmailOtpAction(formData: FormData) {
         verification_status: 'draft',
         account_status: 'active'
       })
+      if (draftError) return { error: 'Your email is verified, but your profile could not be created. Please contact support.' }
+    } else if (profileError) {
+      return { error: 'Your email is verified, but your profile could not be loaded. Please contact support.' }
     } else if (existingProfile && (userMeta.profile_created_for || userMeta.gender)) {
-      await supabase.from('profiles').update({
+      const { error: updateError } = await supabase.from('profiles').update({
         profile_created_for: existingProfile.profile_created_for || userMeta.profile_created_for || null,
         gender: existingProfile.gender || userMeta.gender || null,
       }).eq('id', existingProfile.id)
+      if (updateError) return { error: 'Your email is verified, but your profile could not be updated. Please contact support.' }
     }
   }
 
@@ -181,45 +128,13 @@ export async function verifyEmailOtpAction(formData: FormData) {
 }
 
 export async function resendOtpAction(email: string) {
-  try {
-    const supabaseAdmin = createSupabaseClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    )
-
-    const cleanEmail = email.trim()
-
-    const { data, error } = await supabaseAdmin.auth.admin.generateLink({
-      type: 'magiclink',
-      email: cleanEmail
-    })
-    
-    if (error) {
-      return { error: error.message }
-    }
-
-    const otp = data.properties?.email_otp
-
-    if (otp) {
-      const emailRes = await sendEmail({
-        to: cleanEmail,
-        subject: 'Verify Your Email Address - Iruvar',
-        html: otpEmailHtml(otp),
-        type: 'signup_resend'
-      })
-
-      if (emailRes.error) {
-        return { error: `Failed to deliver email: ${emailRes.error}` }
-      }
-    } else {
-      return { error: "Failed to generate verification code. Please try again." }
-    }
-
-    return { success: true }
-  } catch (err: any) {
-    console.error("Resend OTP Error:", err)
-    return { error: err.message || "An unexpected error occurred" }
-  }
+  const parsed = forgotPasswordSchema.safeParse({ email: email.trim() })
+  if (!parsed.success) return { error: "Please enter a valid email address." }
+  const supabase = await createClient()
+  // Native resend preserves signup semantics, expiry, and server-side rate limits.
+  const { error } = await supabase.auth.resend({ type: "signup", email: parsed.data.email })
+  if (error) return { error: error.message }
+  return { success: true }
 }
 
 export async function forgotPasswordAction(formData: FormData) {

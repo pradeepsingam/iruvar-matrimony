@@ -8,10 +8,12 @@ export default defineConfig({
     name: "iruvar-production",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2024-09-28",
-    compatibilityFlags: ["nodejs_compat"],
+    compatibilityFlags: ["nodejs_compat", "nodejs_compat_populate_process_env"],
     assets: { notFoundHandling: "none" },
     env: {
       ASSETS: bindings.assets(),
+      IRUVAR_MEDIA: bindings.r2({ name: "iruvar-media" }),
+      IRUVAR_SECURE: bindings.r2({ name: "iruvar-secure" }),
       NEXT_PUBLIC_SITE_URL: bindings.text(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
       NEXT_PUBLIC_SUPABASE_URL: bindings.text(process.env.NEXT_PUBLIC_SUPABASE_URL || ""),
       NEXT_PUBLIC_SUPABASE_ANON_KEY: bindings.text(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ""),

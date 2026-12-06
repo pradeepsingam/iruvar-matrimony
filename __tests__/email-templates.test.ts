@@ -5,7 +5,7 @@ describe('email templates', () => {
   it('keeps the OTP email content', () => {
     const html = otpEmailHtml('123456')
     expect(html).toContain('Verify Your Email Address')
-    expect(html).toContain('<p class="otp-code">123456</p>')
+    expect(html).toMatch(/class="otp-code"[^>]*>123456<\/p>/)
     expect(html).toContain('expire in 15 minutes')
   })
 

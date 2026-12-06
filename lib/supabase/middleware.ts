@@ -2,6 +2,9 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
+  // The cron handler validates its own bearer secret; it does not use member cookies.
+  if (request.nextUrl.pathname === "/api/cron/notifications") return NextResponse.next()
+
   let supabaseResponse = NextResponse.next({
     request,
   })

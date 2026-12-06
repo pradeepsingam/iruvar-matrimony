@@ -14,7 +14,7 @@ export const registerSchema = z.object({
 
 export const verifyEmailSchema = z.object({
   email: z.string().email('Invalid email address'),
-  otp: z.string().trim().min(6, 'Verification code must be at least 6 digits').max(10, 'Verification code is invalid'),
+  otp: z.string().trim().regex(/^\d{6,10}$/, 'Enter the numeric verification code from your email'),
 })
 
 export const forgotPasswordSchema = z.object({

@@ -1,135 +1,40 @@
-// Branded transactional email layout (the look of the original OTP email).
-
 export function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;")
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")
 }
-
-export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "")
-}
-
-interface BrandedEmail {
+export function siteUrl() { return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "") }
+export interface BrandedEmail {
   title: string
-  /** Paragraphs of trusted HTML, shown above the highlight box */
   intro: string[]
-  /** The dashed highlight box (verification code, profile ID, ...) */
   highlight?: { label: string; value: string; monospace?: boolean }
-  /** Label/value rows shown under the box. Values are escaped. */
   details?: { label: string; value: string }[]
   cta?: { label: string; url: string }
   note?: string
 }
-
 export function brandedEmailHtml({ title, intro, highlight, details, cta, note }: BrandedEmail) {
-  const detailRows = details?.length
-    ? `<table class="details" role="presentation">${details
-        .map((d) => `<tr><td class="details-label">${escapeHtml(d.label)}</td><td class="details-value">${escapeHtml(d.value)}</td></tr>`)
-        .join("")}</table>`
-    : ""
-
-  return `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f6f9fc; margin: 0; padding: 30px 15px; }
-    .container { max-width: 560px; margin: 0 auto; background-color: #ffffff; padding: 36px 30px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    .header { text-align: center; margin-bottom: 24px; }
-    .brand { font-size: 26px; font-weight: 800; color: #831843; letter-spacing: 0.5px; }
-    h1 { color: #0f172a; font-size: 22px; margin-top: 0; margin-bottom: 14px; font-weight: 700; text-align: center; }
-    p { color: #475569; font-size: 15px; line-height: 1.6; margin-top: 0; margin-bottom: 20px; }
-    .otp-box { background-color: #fdf2f8; border: 2px dashed #f472b6; border-radius: 10px; padding: 20px; text-align: center; margin: 24px 0; }
-    .otp-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #9d174d; font-weight: 700; margin-bottom: 8px; }
-    .otp-code { font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #831843; font-family: ui-monospace, Menlo, Consolas, monospace; margin: 0; word-break: break-all; }
-    .highlight-text { font-size: 22px; font-weight: 800; color: #831843; margin: 0; word-break: break-all; }
-    .details { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 14px; }
-    .details td { padding: 8px 0; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
-    .details-label { color: #64748b; width: 40%; }
-    .details-value { color: #0f172a; font-weight: 600; }
-    .cta { text-align: center; margin: 28px 0 8px; }
-    .cta a { display: inline-block; background-color: #831843; color: #ffffff !important; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 28px; border-radius: 8px; }
-    .divider { border-top: 1px solid #e2e8f0; margin: 28px 0; }
-    .footer { color: #94a3b8; font-size: 13px; text-align: center; line-height: 1.5; margin: 0; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">Iruvar</div>
-    </div>
-    <h1>${escapeHtml(title)}</h1>
-    ${intro.map((p) => `<p>${p}</p>`).join("\n    ")}
-    ${
-      highlight
-        ? `<div class="otp-box">
-      <div class="otp-label">${escapeHtml(highlight.label)}</div>
-      <p class="${highlight.monospace ? "otp-code" : "highlight-text"}">${escapeHtml(highlight.value)}</p>
-    </div>`
-        : ""
-    }
-    ${detailRows}
-    ${cta ? `<div class="cta"><a href="${escapeHtml(cta.url)}">${escapeHtml(cta.label)}</a></div>` : ""}
-    ${note ? `<p style="font-size: 14px; color: #64748b; text-align: center;">${note}</p>` : ""}
-    <div class="divider"></div>
-    <p class="footer">&copy; ${new Date().getFullYear()} Iruvar Matrimony. All rights reserved.</p>
-  </div>
-</body>
-</html>
-`
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="IE=edge"><title>${escapeHtml(title)}</title></head>
+<body style="margin:0;background-color:#fbf8f2;font-family:Arial,Helvetica,sans-serif;color:#3e3331;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#fbf8f2" style="padding-top:32px;padding-bottom:32px;padding-left:16px;padding-right:16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#ffffff;border:1px solid #e2d9cc;"><tr><td bgcolor="#ffffff" style="padding-top:32px;padding-bottom:32px;padding-left:28px;padding-right:28px;">
+<p style="font-family:Georgia,serif;font-size:28px;line-height:1.3;color:#69131f;margin-top:0;margin-bottom:28px;">Iruvar</p>
+<h1 style="font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.4;color:#571724;margin-top:0;margin-bottom:20px;">${escapeHtml(title)}</h1>
+${intro.map(p => `<p style="font-size:15px;line-height:1.7;color:#544943;margin-top:0;margin-bottom:16px;">${p}</p>`).join("")}
+${highlight ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#f5eee4" align="center" style="padding-top:20px;padding-bottom:20px;padding-left:12px;padding-right:12px;"><p style="font-size:12px;line-height:1.5;color:#71645d;margin-top:0;margin-bottom:8px;">${escapeHtml(highlight.label)}</p><p class="${highlight.monospace ? "otp-code" : "highlight-text"}" style="font-family:${highlight.monospace ? "Consolas,monospace" : "Arial,Helvetica,sans-serif"};font-size:28px;line-height:1.5;color:#69131f;margin:0;letter-spacing:${highlight.monospace ? "4px" : "0"};">${escapeHtml(highlight.value)}</p></td></tr></table>` : ""}
+${details?.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px;">${details.map(d => `<tr><td style="font-size:13px;line-height:1.6;color:#71645d;padding-top:8px;padding-bottom:8px;vertical-align:top;">${escapeHtml(d.label)}</td><td style="font-size:13px;line-height:1.6;color:#3e3331;padding-top:8px;padding-bottom:8px;padding-left:16px;overflow-wrap:anywhere;">${escapeHtml(d.value)}</td></tr>`).join("")}</table>` : ""}
+${cta ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr><td bgcolor="#69131f"><a href="${escapeHtml(cta.url)}" style="display:inline-block;padding-top:14px;padding-bottom:14px;padding-left:24px;padding-right:24px;font-size:14px;line-height:1.5;color:#ffffff;text-decoration:none;">${escapeHtml(cta.label)}</a></td></tr></table>` : ""}
+${note ? `<p style="font-size:13px;line-height:1.7;color:#71645d;margin-top:24px;margin-bottom:0;">${note}</p>` : ""}
+<p style="font-size:12px;line-height:1.6;color:#71645d;border-top:1px solid #e2d9cc;padding-top:20px;margin-top:28px;margin-bottom:0;">© ${new Date().getFullYear()} Iruvar · Tamil matrimony for Sri Lankans worldwide</p>
+</td></tr></table></td></tr></table></body></html>`
 }
-
+export function brandedEmailText(email: BrandedEmail) {
+  const plain = (s: string) => s.replace(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g, "$2 ($1)").replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+  return [email.title, ...email.intro.map(plain), email.highlight && `${email.highlight.label}: ${email.highlight.value}`, ...(email.details ?? []).map(d => `${d.label}: ${d.value}`), email.cta && `${email.cta.label}: ${email.cta.url}`, email.note && plain(email.note)].filter(Boolean).join("\n\n")
+}
 export function otpEmailHtml(otp: string) {
-  return brandedEmailHtml({
-    title: "Verify Your Email Address",
-    intro: [
-      "Thank you for registering with Iruvar! To complete your registration and secure your matrimonial account, please enter the following verification code:",
-    ],
-    highlight: { label: "Verification Code", value: otp, monospace: true },
-    note: "This code will expire in 15 minutes. If you did not create an account, you can safely ignore this email.",
-  })
+  return brandedEmailHtml({ title: "Verify Your Email Address", intro: ["Enter this code in Iruvar to verify your email address."], highlight: { label: "Verification code", value: otp, monospace: true }, note: "This code will expire in 15 minutes. Do not share it. If you did not register, ignore this email." })
 }
-
 export function profileApprovedEmailHtml({ firstName, publicId }: { firstName: string | null; publicId: string }) {
-  const greeting = firstName ? `Dear ${escapeHtml(firstName)},` : "Hello,"
-  return brandedEmailHtml({
-    title: "Your Profile Has Been Approved",
-    intro: [
-      greeting,
-      "Good news! Our team has reviewed and verified your Iruvar profile. It is now live, and you can browse matches, send interests and receive interests from other verified members.",
-    ],
-    highlight: { label: "Your Profile ID", value: publicId, monospace: true },
-    cta: { label: "Go to My Dashboard", url: `${siteUrl()}/member/dashboard` },
-    note: "Tip: profiles with a clear photo and complete partner preferences get the best matches.",
-  })
+  return brandedEmailHtml({ title: "Your Profile Has Been Approved", intro: [firstName ? `Dear ${escapeHtml(firstName)},` : "Hello,", "Your profile is now visible to verified members. You can browse matches and express interest."], highlight: { label: "Your profile ID", value: publicId }, cta: { label: "View your dashboard", url: `${siteUrl()}/member/dashboard` } })
 }
-
-export function newRegistrationEmailHtml({
-  email,
-  profileCreatedFor,
-  gender,
-  registeredAt,
-}: {
-  email: string
-  profileCreatedFor: string | null
-  gender: string | null
-  registeredAt: Date
-}) {
-  return brandedEmailHtml({
-    title: "New Member Registration",
-    intro: ["A new account has just been registered on Iruvar. The member will verify their email and complete their profile before it reaches the verification queue."],
-    highlight: { label: "Registered Email", value: email },
-    details: [
-      { label: "Profile created for", value: profileCreatedFor || "Not given" },
-      { label: "Gender", value: gender || "Not given" },
-      { label: "Registered at", value: registeredAt.toUTCString() },
-    ],
-    cta: { label: "Open Admin Panel", url: `${siteUrl()}/admin/verification` },
-  })
+export function newRegistrationEmailHtml({ email, profileCreatedFor, gender, registeredAt }: { email: string; profileCreatedFor: string | null; gender: string | null; registeredAt: Date }) {
+  return brandedEmailHtml({ title: "New Member Registration", intro: ["A member has verified their email address and can now complete their profile."], details: [{ label: "Email", value: email }, { label: "Profile created for", value: profileCreatedFor || "Not given" }, { label: "Gender", value: gender || "Not given" }, { label: "Registered at", value: registeredAt.toUTCString() }], cta: { label: "View registrations", url: `${siteUrl()}/admin/members` } })
 }
