@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Fraunces, Lato } from "next/font/google";
 import "./globals.css";
 
@@ -39,10 +40,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <Script id="google-tag-manager-init" strategy="beforeInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+      </Script>
       <body
         className={`${fraunces.variable} ${lato.variable} font-sans antialiased`}
       >
         {children}
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PS7LVFFR"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
