@@ -20,7 +20,7 @@ export function PublicFooter() {
             <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
             <li><Link href="/success-stories" className="hover:text-white transition-colors">Success Stories</Link></li>
             <li><Link href="/register" className="hover:text-white transition-colors">Join Now</Link></li>
-            <li><Link href="/login" className="hover:text-white transition-colors">Member Login</Link></li>
+            <li><a href="/login" className="hover:text-white transition-colors">Member Login</a></li>
           </ul>
         </div>
 

@@ -109,9 +109,9 @@ export default async function HomePage() {
             ))}
           </nav>
           <div className={styles.headerActions}>
-            <Link href="/login" className={styles.login}>
+            <a href="/login" className={styles.login}>
               Member login
-            </Link>
+            </a>
             <a href="#begin" className={styles.headerCta}>
               Register
             </a>
@@ -277,7 +277,7 @@ export default async function HomePage() {
             <div>
               <h2>Help</h2>
               <Link href="/contact">Contact us</Link>
-              <Link href="/login">Member login</Link>
+              <a href="/login">Member login</a>
               <Link href="/privacy">Privacy policy</Link>
               <Link href="/terms">Terms of service</Link>
             </div>

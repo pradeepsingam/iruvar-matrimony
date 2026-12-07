@@ -73,12 +73,12 @@ export function PublicMobileMenu({
               );
             })}
             <div className="border-t border-[var(--color-border)] mt-2 pt-2">
-              <Link
+              <a
                 href="/login"
                 className="block px-4 py-3 rounded-lg text-sm font-bold text-[var(--color-primary)] hover:bg-[var(--color-background)]"
               >
                 Log In
-              </Link>
+              </a>
             </div>
           </nav>
         </>

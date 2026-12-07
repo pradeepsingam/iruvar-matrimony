@@ -35,9 +35,9 @@ export async function PublicHeader() {
 
         {/* CTA BUTTONS */}
         <div className="flex items-center gap-3 sm:gap-6">
-          <Link href="/login" className="font-bold text-sm text-[#1A1A1A] hover:text-[var(--color-primary)] transition-colors hidden sm:block">
+          <a href="/login" className="font-bold text-sm text-[#1A1A1A] hover:text-[var(--color-primary)] transition-colors hidden sm:block">
             Log In
-          </Link>
+          </a>
           <Link href="/register">
             <Button className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-white rounded-xl px-5 sm:px-8 py-5 shadow-[0_8px_20px_rgb(128,0,32,0.25)] font-bold">
               Register
