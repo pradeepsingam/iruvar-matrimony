@@ -1,26 +1,34 @@
 "use server"
 
-import { uploadToR2, getPresignedUrl, deleteFromR2 } from "@/lib/r2"
+import { uploadToR2, deleteFromR2 } from "@/lib/r2"
 import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { v4 as uuidv4 } from "uuid"
 import { getSiteSettings } from "@/lib/settings"
+import { requirePermission } from "@/lib/permissions"
 
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024
 const ALLOWED_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"]
 
-export async function uploadProfilePhotoAction(profileId: string, formData: FormData) {
+async function canEditProfile(profileId: string, allowAdmin: boolean) {
+  if (allowAdmin && await requirePermission("members.edit")) return true
   const supabase = await createClient()
-  
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: "Unauthorized" }
+  if (!user) return false
+  const { data } = await createAdminClient().from("profiles")
+    .select("id").eq("id", profileId).eq("owner_user_id", user.id).maybeSingle()
+  return Boolean(data)
+}
+
+export async function uploadProfilePhotoAction(profileId: string, formData: FormData) {
+  if (!await canEditProfile(profileId, true)) return { error: "Forbidden" }
 
   const file = formData.get("file") as File
-  if (!file) return { error: "No file provided" }
+  if (!(file instanceof File)) return { error: "No file provided" }
   if (!ALLOWED_PHOTO_TYPES.includes(file.type)) return { error: "Only JPG, PNG or WEBP images are allowed" }
   if (file.size > MAX_PHOTO_BYTES) return { error: "Photo must be 5MB or smaller" }
   
-  const ext = file.name.split('.').pop()
+  const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1]
   const filename = `${uuidv4()}.${ext}`
   const key = `profiles/${profileId}/gallery/${filename}`
   const adminClient = createAdminClient()
@@ -49,7 +57,10 @@ export async function uploadProfilePhotoAction(profileId: string, formData: Form
       is_primary: existing === 0
     })
     
-    if (error) throw error
+    if (error) {
+      await deleteFromR2(process.env.MEDIA_BUCKET!, key)
+      return { error: "Could not save the photo" }
+    }
     return { success: true, key }
   } catch (e: any) {
     return { error: e.message }
@@ -57,15 +68,14 @@ export async function uploadProfilePhotoAction(profileId: string, formData: Form
 }
 
 export async function uploadHoroscopeAction(profileId: string, formData: FormData) {
+  if (!await canEditProfile(profileId, false)) return { error: "Forbidden" }
   const supabase = await createClient()
-  
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return { error: "Unauthorized" }
 
   const file = formData.get("file") as File
-  if (!file) return { error: "No file provided" }
+  if (!(file instanceof File)) return { error: "No file provided" }
+  if (file.size > MAX_PHOTO_BYTES) return { error: "File must be 5MB or smaller" }
   
-  const ext = file.name.split('.').pop()
+  const ext = file.name.split('.').pop()?.replace(/[^a-z0-9]/gi, '') || 'bin'
   const filename = `horoscope_${uuidv4()}.${ext}`
   const key = `profiles/${profileId}/documents/${filename}`
   
@@ -73,10 +83,14 @@ export async function uploadHoroscopeAction(profileId: string, formData: FormDat
     await uploadToR2(process.env.SECURE_BUCKET!, key, file)
     
     // We update the existing record or insert if missing
-    await supabase.from("profile_horoscope").upsert({
+    const { error } = await supabase.from("profile_horoscope").upsert({
       profile_id: profileId,
       horoscope_object_key: key
     }, { onConflict: "profile_id" })
+    if (error) {
+      await deleteFromR2(process.env.SECURE_BUCKET!, key)
+      return { error: "Could not save the horoscope" }
+    }
     
     return { success: true, key }
   } catch (e: any) {
@@ -84,40 +98,17 @@ export async function uploadHoroscopeAction(profileId: string, formData: FormDat
   }
 }
 
-export async function getSignedPhotoUrl(key: string) {
-  try {
-    const url = await getPresignedUrl(process.env.MEDIA_BUCKET!, key)
-    return { url }
-  } catch (e: any) {
-    return { error: e.message }
-  }
-}
-
-export async function deleteProfilePhotoAction(photoId: string, objectKey: string, isAdmin = false) {
+export async function deleteProfilePhotoAction(photoId: string, isAdmin = false) {
   const adminClient = createAdminClient()
-
-  if (isAdmin) {
-    // Admin path: require admin session (checked server-side via requireAdmin in the calling page)
-    // Just proceed with admin client
-  } else {
-    // Member path: verify ownership
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return { error: "Unauthorized" }
-
-    const { data: photo } = await adminClient
-      .from("profile_photos")
-      .select("profile_id, profiles!inner(owner_user_id)")
-      .eq("id", photoId)
-      .single()
-
-    if (!photo) return { error: "Photo not found" }
-    const ownerUserId = (photo as any).profiles?.owner_user_id
-    if (ownerUserId !== user.id) return { error: "Forbidden" }
-  }
+  const { data: photo } = await adminClient.from("profile_photos")
+    .select("profile_id, object_key").eq("id", photoId).maybeSingle()
+  if (!photo || !await canEditProfile(photo.profile_id, isAdmin)) return { error: "Forbidden" }
 
   try {
-    await deleteFromR2(process.env.MEDIA_BUCKET!, objectKey)
+    // Members can write their own photo rows, so only delete files in this profile's folder.
+    if (photo.object_key.startsWith(`profiles/${photo.profile_id}/gallery/`)) {
+      await deleteFromR2(process.env.MEDIA_BUCKET!, photo.object_key)
+    }
   } catch (_) {
     // If R2 delete fails, still remove DB record
   }
@@ -131,21 +122,9 @@ export async function deleteProfilePhotoAction(photoId: string, objectKey: strin
 export async function togglePhotoVisibilityAction(photoId: string, hide: boolean, isAdmin = false) {
   const adminClient = createAdminClient()
 
-  if (!isAdmin) {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return { error: "Unauthorized" }
-
-    const { data: photo } = await adminClient
-      .from("profile_photos")
-      .select("profile_id, profiles!inner(owner_user_id)")
-      .eq("id", photoId)
-      .single()
-
-    if (!photo) return { error: "Photo not found" }
-    const ownerUserId = (photo as any).profiles?.owner_user_id
-    if (ownerUserId !== user.id) return { error: "Forbidden" }
-  }
+  const { data: photo } = await adminClient.from("profile_photos")
+    .select("profile_id").eq("id", photoId).maybeSingle()
+  if (!photo || !await canEditProfile(photo.profile_id, isAdmin)) return { error: "Forbidden" }
 
   const { error } = await adminClient
     .from("profile_photos")

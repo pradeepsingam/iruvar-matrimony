@@ -4,9 +4,10 @@ import { requireVerifiedMember } from "@/lib/member-auth"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { ageOn } from "@/lib/matching"
 import { mediaUrl } from "@/lib/media-url"
+import { isDemoProfile } from "@/lib/demo-profiles"
 import { InterestButton } from "@/components/member/interest-button"
 import { FavouriteButton } from "@/components/member/favourite-button"
-import { ArrowLeft, UserCheck } from "lucide-react"
+import { ArrowLeft, Info, UserCheck } from "lucide-react"
 
 const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ? v[0] ?? null : v ?? null)
 
@@ -119,9 +120,15 @@ export default async function MemberProfileViewPage({ params }: { params: Promis
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h1 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">{p.public_id}</h1>
-              <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-green-700">
-                <UserCheck className="w-4 h-4" /> Verified profile
-              </p>
+              {isDemoProfile(p.public_id) ? (
+                <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800">
+                  <Info className="w-4 h-4" /> Demo profile, not a real member
+                </p>
+              ) : (
+                <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-green-700">
+                  <UserCheck className="w-4 h-4" /> Verified profile
+                </p>
+              )}
             </div>
             {p.id !== me.id && (
               <div className="flex items-center gap-2">

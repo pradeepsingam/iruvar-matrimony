@@ -1,4 +1,5 @@
 import { AwsClient } from "aws4fetch"
+import { getBucket } from "@/lib/r2/runtime"
 
 // aws4fetch signs requests with fetch + WebCrypto, so it runs on Cloudflare Workers
 // (the AWS SDK's Node runtime reads ~/.aws via fs, which Workers don't support).
@@ -28,6 +29,13 @@ async function assertOk(res: Response, action: string) {
 }
 
 export async function uploadToR2(bucket: string, key: string, file: File | Blob) {
+  const bound = getBucket(bucket)
+  if (bound) {
+    await bound.put(key, await file.arrayBuffer(), {
+      httpMetadata: { contentType: file.type || "application/octet-stream" },
+    })
+    return key
+  }
   const res = await r2().fetch(objectUrl(bucket, key), {
     method: "PUT",
     body: await file.arrayBuffer(),
@@ -37,20 +45,25 @@ export async function uploadToR2(bucket: string, key: string, file: File | Blob)
   return key
 }
 
-export async function getPresignedUrl(bucket: string, key: string, expiresIn = 3600) {
-  const url = objectUrl(bucket, key)
-  url.searchParams.set("X-Amz-Expires", String(expiresIn))
-  const signed = await r2().sign(new Request(url, { method: "GET" }), { aws: { signQuery: true } })
-  return signed.url
-}
-
 export async function deleteFromR2(bucket: string, key: string) {
+  const bound = getBucket(bucket)
+  if (bound) return bound.delete(key)
   const res = await r2().fetch(objectUrl(bucket, key), { method: "DELETE" })
   // S3 returns 204 for deletes, including keys that don't exist
   await assertOk(res, "delete")
 }
 
 export async function getObjectFromR2(bucket: string, key: string) {
+  const bound = getBucket(bucket)
+  if (bound) {
+    const object = await bound.get(key)
+    if (!object) return null
+    const headers = new Headers()
+    object.writeHttpMetadata(headers)
+    headers.set("ETag", object.httpEtag)
+    return new Response(object.body, { headers })
+  }
   const res = await r2().fetch(objectUrl(bucket, key))
+  if (res.status === 404) return null
   return assertOk(res, "get")
 }
