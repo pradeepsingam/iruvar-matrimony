@@ -1,10 +1,34 @@
 import { getMemberProfile } from "@/lib/member-auth"
 import { redirect } from "next/navigation"
-import { UserCheck } from "lucide-react"
+import { CreditCard, MessageCircle, UserCheck } from "lucide-react"
+import { startReviewCheckout } from "@/actions/member/billing"
+import { getMembership, hasPaidAccess } from "@/lib/billing/membership"
+import { premiumPlans, stripeConfiguration } from "@/lib/billing/stripe"
+import { Button } from "@/components/ui/button"
 
-export default async function PendingVerificationPage() {
-  const { isRestricted, profile } = await getMemberProfile()
+const whatsapp = "https://wa.me/94750888750"
+const plans = [
+  { interval: "month", name: "Monthly", featured: false },
+  { interval: "year", name: "Annual", featured: true },
+] as const
+
+function paymentChat(plan: (typeof plans)[number]) {
+  const message = `Hi Iruvar, I'd like to pay for the ${plan.name.toLowerCase()} Premium plan (${premiumPlans[plan.interval].label}). Please share the payment details.`
+  return `${whatsapp}?text=${encodeURIComponent(message)}`
+}
+
+export default async function PendingVerificationPage({ searchParams }: {
+  searchParams: Promise<{ result?: string }>
+}) {
+  const { result } = await searchParams
+  const { isRestricted, profile, user } = await getMemberProfile()
   if (!isRestricted) redirect("/member/dashboard")
+  const canPay = Boolean(user.email_confirmed_at) && profile.account_status === "active" &&
+    profile.verification_status === "admin_pending"
+  const config = canPay ? stripeConfiguration() : null
+  const membership = config ? await getMembership(user.id).catch(() => undefined) : null
+  const premium = membership ? hasPaidAccess(membership) : false
+  const checkoutReady = Boolean(config) && membership !== undefined
   
   return (
     <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
@@ -26,6 +50,59 @@ export default async function PendingVerificationPage() {
           </>
         )}
       </div>
+      {canPay && (
+        <section aria-labelledby="review-payment" className="mt-10 w-full max-w-xl rounded-xl border border-border bg-surface p-6 text-left shadow-sm sm:p-8">
+          <div className="flex items-center gap-3">
+            <CreditCard aria-hidden="true" className="size-5 text-primary" />
+            <h2 id="review-payment" className="text-xl font-semibold text-primary">Iruvar Premium</h2>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-text">
+            Choose a plan while your profile is under review. Payment does not complete verification.
+          </p>
+          {premium ? <p role="status" className="mt-5 font-semibold text-green-800">Premium payment confirmed.</p> : (
+            <form action={checkoutReady ? startReviewCheckout : undefined} className="mt-5 grid gap-3 sm:grid-cols-2">
+              {plans.map(plan => {
+                const label = <>
+                  <span>{plan.name} · {premiumPlans[plan.interval].label}</span>
+                  {plan.featured && <span className="text-xs text-[#ffdfb4]">Save USD 7 per year</span>}
+                </>
+                const variant = plan.featured ? "default" : "outline"
+                const className = "h-auto min-h-14 flex-col gap-1 rounded-lg px-3 py-3 font-semibold"
+                return checkoutReady ? (
+                  <Button key={plan.interval} type="submit" name="interval" value={plan.interval} variant={variant} className={className}>
+                    {label}
+                  </Button>
+                ) : (
+                  <Button key={plan.interval} asChild variant={variant} className={className}>
+                    <a href={paymentChat(plan)} target="_blank" rel="noopener noreferrer">{label}</a>
+                  </Button>
+                )
+              })}
+            </form>
+          )}
+          {!premium && <p className="mt-3 text-sm text-muted-text">
+            {checkoutReady
+              ? "Pay by card or with Apple Pay when available in Stripe Checkout."
+              : "Select a plan to request its payment details on WhatsApp."}
+          </p>}
+          {checkoutReady && result === "processing" && !premium && <p role="status" className="mt-3 text-sm">
+            Stripe is confirming your payment. Refresh this page to check the status.
+          </p>}
+          {checkoutReady && result === "canceled" && <p role="status" className="mt-3 text-sm">
+            You left Checkout before finishing.
+          </p>}
+          {checkoutReady && result === "unavailable" && <p role="status" className="mt-3 text-sm">
+            Checkout couldn’t open. Try again or contact us on WhatsApp.
+          </p>}
+          <div className="mt-6 border-t border-border pt-5">
+            <Button asChild variant="outline" className="gap-2">
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden="true" className="size-4 text-green-700" /> WhatsApp for other payment methods
+              </a>
+            </Button>
+          </div>
+        </section>
+      )}
     </div>
   )
 }

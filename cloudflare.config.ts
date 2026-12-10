@@ -21,6 +21,18 @@ export default defineConfig({
       MEDIA_BUCKET: bindings.text(process.env.MEDIA_BUCKET || "iruvar-media"),
       SECURE_BUCKET: bindings.text(process.env.SECURE_BUCKET || "iruvar-secure"),
       R2_ACCOUNT_ID: bindings.text(process.env.R2_ACCOUNT_ID || ""),
+      ...(process.env.STRIPE_BILLING_MODE && {
+        STRIPE_BILLING_MODE: bindings.text(process.env.STRIPE_BILLING_MODE),
+      }),
+      ...(process.env.STRIPE_PREMIUM_MONTHLY_PRICE_ID && {
+        STRIPE_PREMIUM_MONTHLY_PRICE_ID: bindings.text(process.env.STRIPE_PREMIUM_MONTHLY_PRICE_ID),
+      }),
+      ...(process.env.STRIPE_PREMIUM_ANNUAL_PRICE_ID && {
+        STRIPE_PREMIUM_ANNUAL_PRICE_ID: bindings.text(process.env.STRIPE_PREMIUM_ANNUAL_PRICE_ID),
+      }),
+      ...(process.env.STRIPE_PREMIUM_PRICE_ID && {
+        STRIPE_PREMIUM_PRICE_ID: bindings.text(process.env.STRIPE_PREMIUM_PRICE_ID),
+      }),
     },
   }),
 });
