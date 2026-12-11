@@ -1,8 +1,9 @@
 .panel {
   border: 1px solid #e2d9cc;
-  border-radius: 3px;
-  background: #fff;
-  padding: 28px;
+  border-radius: 10px;
+  background: #fffcf7;
+  padding: 32px;
+  box-shadow: 0 16px 40px rgb(31 8 12 / 14%);
   color: #571724;
 }
 .switcher {

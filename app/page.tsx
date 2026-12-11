@@ -1,7 +1,7 @@
 
 import { T } from "@/components/i18n/language-provider";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Globe2, LockKeyhole, Plus, ShieldCheck } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSiteSettings } from "@/lib/settings";
 import { getHomepageFeaturedProfiles } from "@/actions/homepage-profiles";
@@ -120,11 +120,12 @@ export default async function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
+            <p className={styles.heroLocation}><span aria-hidden="true" /><T>{"Sri Lanka & overseas"}</T></p>
             <h1 id="hero-title"><T>{"Tamil matrimony"}</T><br /><T>{"for Sri Lankans."}</T></h1>
             <p className={styles.heroDescription}><T>{"Meet Sri Lankan Tamils in Sri Lanka and overseas. Create a profile, tell us what you’re looking for, and browse members after verification."}</T></p>
             <div className={styles.heroActions}>
-              <a href="#begin" className={styles.primaryButton}><T>{"Register"}</T></a>
-              <a href="#how-it-works" className={styles.textLink}><T>{"How it works"}</T></a>
+              <a href="#begin" className={styles.primaryButton}><T>{"Create a profile"}</T><ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a href="#how-it-works" className={styles.textLink}><T>{"How it works"}</T><ArrowDown size={16} aria-hidden="true" /></a>
             </div>
             {(activeMembers > 0 || interestsExchanged > 0) && (
               <div className={styles.liveCounts}>
@@ -139,17 +140,27 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-          <div className={styles.photoFrame}>
-            <img
-              src="/mainImage.webp"
-              alt="A couple in traditional Tamil wedding attire"
-              width="1140"
-              height="1400"
-              fetchPriority="high"
-              className={styles.couple}
-            />
+          <div className={styles.portrait}>
+            <div className={styles.photoFrame}>
+              <img
+                src="/mainImage.webp"
+                alt="A couple in traditional Tamil wedding attire"
+                width="1140"
+                height="1400"
+                fetchPriority="high"
+                className={styles.couple}
+              />
+            </div>
+            <p className={styles.photoCaption}><span aria-hidden="true">இருவர்</span><T>{"Two people. One life together."}</T></p>
           </div>
         </section>
+        <div className={styles.reassurance}>
+          <ul>
+            <li><ShieldCheck size={23} strokeWidth={1.5} aria-hidden="true" /><T>{"Profiles reviewed by our team"}</T></li>
+            <li><LockKeyhole size={23} strokeWidth={1.5} aria-hidden="true" /><T>{"Your contact details stay private"}</T></li>
+            <li><Globe2 size={23} strokeWidth={1.5} aria-hidden="true" /><T>{"For Sri Lankan Tamils worldwide"}</T></li>
+          </ul>
+        </div>
         <FeaturedProfilesSection
           initialProfiles={featuredProfiles}
           pageSize={4}
@@ -195,7 +206,7 @@ export default async function HomePage() {
           <ol className={styles.steps}>
             {steps.map((step) => (
               <li key={step.number}>
-                <span className={styles.stepNumber}>{step.number}.</span>
+                <span className={styles.stepNumber}>0{step.number}</span>
                 <div>
                   <h3><T>{step.title}</T></h3>
                   <p><T>{step.description}</T></p>
