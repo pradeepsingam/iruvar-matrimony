@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { requireVerifiedMember } from "@/lib/member-auth"
@@ -96,8 +98,7 @@ export default async function MemberProfileViewPage({ params }: { params: Promis
   return (
     <div className="p-4 sm:p-6 md:p-8 max-w-5xl mx-auto space-y-6">
       <Link href="/member/search" className="inline-flex items-center gap-1 text-sm text-[var(--color-primary)] hover:underline">
-        <ArrowLeft className="w-4 h-4" /> Back to search
-      </Link>
+        <ArrowLeft className="w-4 h-4" /><T>{" Back to search"}</T></Link>
 
       <div className="grid md:grid-cols-[280px_1fr] gap-6">
         <div className="space-y-3">
@@ -120,8 +121,7 @@ export default async function MemberProfileViewPage({ params }: { params: Promis
             <div>
               <h1 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">{p.public_id}</h1>
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-green-700">
-                <UserCheck className="w-4 h-4" /> Verified profile
-              </p>
+                <UserCheck className="w-4 h-4" /><T>{" Verified profile"}</T></p>
             </div>
             {p.id !== me.id && (
               <div className="flex items-center gap-2">
@@ -135,13 +135,13 @@ export default async function MemberProfileViewPage({ params }: { params: Promis
             <section className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5 space-y-3">
               {p.bio && (
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted-text)] mb-1">About</h2>
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted-text)] mb-1"><T>{"About"}</T></h2>
                   <p className="text-sm text-[var(--color-primary-text)] whitespace-pre-line">{p.bio}</p>
                 </div>
               )}
               {p.expectations_text && (
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted-text)] mb-1">Looking for</h2>
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--color-muted-text)] mb-1"><T>{"Looking for"}</T></h2>
                   <p className="text-sm text-[var(--color-primary-text)] whitespace-pre-line">{p.expectations_text}</p>
                 </div>
               )}
@@ -154,11 +154,11 @@ export default async function MemberProfileViewPage({ params }: { params: Promis
               if (rows.length === 0) return null
               return (
                 <section key={s.title} className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-5">
-                  <h2 className="font-semibold text-[var(--color-primary-text)] mb-3">{s.title}</h2>
+                  <h2 className="font-semibold text-[var(--color-primary-text)] mb-3"><T>{s.title}</T></h2>
                   <dl className="space-y-2 text-sm">
                     {rows.map(([label, value]) => (
                       <div key={label} className="flex justify-between gap-4">
-                        <dt className="text-[var(--color-muted-text)]">{label}</dt>
+                        <dt className="text-[var(--color-muted-text)]"><T>{label}</T></dt>
                         <dd className="text-right font-medium text-[var(--color-primary-text)]">{value}</dd>
                       </div>
                     ))}
@@ -168,9 +168,7 @@ export default async function MemberProfileViewPage({ params }: { params: Promis
             })}
           </div>
 
-          <p className="text-xs text-[var(--color-muted-text)]">
-            Contact details stay private. When you send an interest, our team facilitates the introduction.
-          </p>
+          <p className="text-xs text-[var(--color-muted-text)]"><T>{"Contact details stay private. When you send an interest, our team facilitates the introduction."}</T></p>
         </div>
       </div>
     </div>

@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react"
 import { deleteProfilePhotoAction, togglePhotoVisibilityAction, uploadProfilePhotoAction } from "@/actions/media"
 import { Trash2, EyeOff, Eye, AlertTriangle, Upload } from "lucide-react"
@@ -22,6 +24,7 @@ interface PhotoManagerProps {
 }
 
 export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin = false }: PhotoManagerProps) {
+  const { t } = useTranslation();
   const [photos, setPhotos] = useState<Photo[]>(initialPhotos)
   const [loading, setLoading] = useState<Record<string, boolean>>({})
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
@@ -99,7 +102,7 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
             alt="Default avatar"
             className="w-24 h-24 rounded-full object-cover opacity-60"
           />
-          <p className="text-sm text-gray-500 text-center">No photos uploaded — default gender avatar will be shown publicly.</p>
+          <p className="text-sm text-gray-500 text-center"><T>{"No photos uploaded — default gender avatar will be shown publicly."}</T></p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -128,14 +131,12 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
                   {isHidden && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 text-white text-xs font-semibold gap-1 pointer-events-none">
                       <EyeOff className="w-5 h-5" />
-                      <span>Hidden</span>
+                      <span><T>{"Hidden"}</T></span>
                     </div>
                   )}
 
                   {photo.is_primary && !isHidden && (
-                    <span className="absolute top-1.5 left-1.5 text-[10px] font-bold bg-[var(--color-primary)] text-white px-1.5 py-0.5 rounded-full pointer-events-none">
-                      Primary
-                    </span>
+                    <span className="absolute top-1.5 left-1.5 text-[10px] font-bold bg-[var(--color-primary)] text-white px-1.5 py-0.5 rounded-full pointer-events-none"><T>{"Primary"}</T></span>
                   )}
 
                   {isLoading && (
@@ -150,7 +151,7 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
                   <button
                     onClick={() => handleToggleVisibility(photo)}
                     disabled={isLoading}
-                    title={isHidden ? "Show photo" : "Hide photo (show default avatar instead)"}
+                    title={isHidden ? t("Show photo") : t("Hide photo (show default avatar instead)")}
                     className={`p-1.5 rounded-lg text-white transition-colors disabled:opacity-50 ${
                       isHidden ? "bg-green-500 hover:bg-green-600" : "bg-white/20 hover:bg-orange-500"
                     }`}
@@ -161,7 +162,7 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
                   <button
                     onClick={() => setConfirmDelete(photo.id)}
                     disabled={isLoading}
-                    title="Permanently delete this photo"
+                    title={t("Permanently delete this photo")}
                     className="p-1.5 rounded-lg bg-white/20 hover:bg-red-500 text-white transition-colors disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -180,9 +181,9 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
             <Upload className="w-5 h-5 text-gray-400 group-hover:text-[var(--color-primary)] transition-colors" />
           </div>
           <span className="text-sm font-medium text-[var(--color-primary-text)] group-hover:text-[var(--color-primary)] transition-colors">
-            {isUploading ? "Uploading..." : "Upload a photo"}
+            {isUploading ? t("Uploading...") : t("Upload a photo")}
           </span>
-          <span className="text-xs text-gray-400">JPG, PNG, WEBP · Max 5MB</span>
+          <span className="text-xs text-gray-400"><T>{"JPG, PNG, WEBP · Max 5MB"}</T></span>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
@@ -198,12 +199,10 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
       <div className="flex flex-wrap gap-4 text-xs text-[var(--color-muted-text)] pt-1 border-t border-[var(--color-border)]">
         <span className="flex items-center gap-1.5">
           <EyeOff className="w-3.5 h-3.5 text-orange-400" />
-          <strong>Hide</strong> — photo is kept but replaced with the default avatar publicly
-        </span>
+          <strong><T>{"Hide"}</T></strong><T>{" — photo is kept but replaced with the default avatar publicly"}</T></span>
         <span className="flex items-center gap-1.5">
           <Trash2 className="w-3.5 h-3.5 text-red-400" />
-          <strong>Delete</strong> — permanently removes the photo from storage
-        </span>
+          <strong><T>{"Delete"}</T></strong><T>{" — permanently removes the photo from storage"}</T></span>
       </div>
 
       {/* Confirm Delete Dialog */}
@@ -215,26 +214,20 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
                 <AlertTriangle className="w-5 h-5 text-red-600" />
               </div>
               <div>
-                <h3 className="font-bold text-gray-900">Delete this photo?</h3>
-                <p className="text-sm text-gray-500 mt-1">
-                  This permanently deletes the photo from storage. This cannot be undone.
-                  <br /><span className="font-medium text-orange-600">Use "Hide" instead to temporarily remove it from public view.</span>
+                <h3 className="font-bold text-gray-900"><T>{"Delete this photo?"}</T></h3>
+                <p className="text-sm text-gray-500 mt-1"><T>{"This permanently deletes the photo from storage. This cannot be undone."}</T><br /><span className="font-medium text-orange-600"><T>{"Use \"Hide\" instead to temporarily remove it from public view."}</T></span>
                 </p>
               </div>
             </div>
             <div className="flex gap-3 pt-2">
-              <Button variant="outline" className="flex-1" onClick={() => setConfirmDelete(null)}>
-                Cancel
-              </Button>
+              <Button variant="outline" className="flex-1" onClick={() => setConfirmDelete(null)}><T>{"Cancel"}</T></Button>
               <Button
                 className="flex-1 bg-red-600 hover:bg-red-700 text-white border-red-600"
                 onClick={() => {
                   const photo = photos.find(p => p.id === confirmDelete)
                   if (photo) handleDelete(photo)
                 }}
-              >
-                Delete Permanently
-              </Button>
+              ><T>{"Delete Permanently"}</T></Button>
             </div>
           </div>
         </div>

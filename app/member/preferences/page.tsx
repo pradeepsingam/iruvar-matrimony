@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { getMemberProfile } from "@/lib/member-auth"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { createClient } from "@/lib/supabase/server"
@@ -31,10 +33,8 @@ export default async function MemberPreferencesPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-3xl font-serif font-bold text-[var(--color-primary-text)]">Partner Preferences</h1>
-        <p className="text-sm text-[var(--color-muted-text)] mt-1">
-          Customize your matching criteria. Our matching engine will prioritize profiles that match your caste, religion, language, and country preferences.
-        </p>
+        <h1 className="text-3xl font-serif font-bold text-[var(--color-primary-text)]"><T>{"Partner Preferences"}</T></h1>
+        <p className="text-sm text-[var(--color-muted-text)] mt-1"><T>{"Customize your matching criteria. Our matching engine will prioritize profiles that match your caste, religion, language, and country preferences."}</T></p>
       </div>
 
       <PreferencesForm 

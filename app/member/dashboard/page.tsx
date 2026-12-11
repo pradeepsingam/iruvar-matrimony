@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { requireVerifiedMember } from "@/lib/member-auth"
 import { createClient } from "@/lib/supabase/server"
 import { ProfileCard } from "@/components/member/profile-card"
@@ -28,12 +30,12 @@ export default async function MemberDashboard() {
       
       <div className="flex flex-col md:flex-row gap-6 justify-between md:items-end">
         <div>
-          <h1 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">Welcome back, {profile.first_name}!</h1>
-          <p className="text-[var(--color-primary-text)] mt-2">Here is your Iruvar activity overview.</p>
+          <h1 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Welcome back, "}</T>{profile.first_name}!</h1>
+          <p className="text-[var(--color-primary-text)] mt-2"><T>{"Here is your Iruvar activity overview."}</T></p>
         </div>
         <div className="flex gap-3">
-          <Link href="/member/profile"><Button variant="outline">Edit Profile</Button></Link>
-          <Link href="/member/search"><Button>Find Matches</Button></Link>
+          <Link href="/member/profile"><Button variant="outline"><T>{"Edit Profile"}</T></Button></Link>
+          <Link href="/member/search"><Button><T>{"Find Matches"}</T></Button></Link>
         </div>
       </div>
 
@@ -47,10 +49,10 @@ export default async function MemberDashboard() {
         <div className="flex justify-between items-center mb-6">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[var(--color-primary)]" />
-            <h2 className="text-xl font-serif font-bold text-[var(--color-primary-text)]">New Matches For You</h2>
+            <h2 className="text-xl font-serif font-bold text-[var(--color-primary-text)]"><T>{"New Matches For You"}</T></h2>
           </div>
           <Link href="/member/search">
-            <Button variant="link" className="text-[var(--color-primary)]">View all</Button>
+            <Button variant="link" className="text-[var(--color-primary)]"><T>{"View all"}</T></Button>
           </Link>
         </div>
         
@@ -58,9 +60,7 @@ export default async function MemberDashboard() {
           {newProfiles && newProfiles.length > 0 ? newProfiles.map((p: any) => (
             <MatchCard key={p.profile_id} match={p} />
           )) : (
-            <div className="col-span-4 p-12 text-center text-[var(--color-muted-text)] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg">
-              No new matches found at this time. Update your preferences to see more.
-            </div>
+            <div className="col-span-4 p-12 text-center text-[var(--color-muted-text)] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg"><T>{"No new matches found at this time. Update your preferences to see more."}</T></div>
           )}
         </div>
       </div>
@@ -73,7 +73,7 @@ function StatCard({ title, value, icon: Icon, href }: any) {
     <Link href={href} className="block p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg hover:border-[var(--color-primary)] transition-colors group">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-[var(--color-muted-text)] group-hover:text-[var(--color-primary)] transition-colors">{title}</p>
+          <p className="text-sm font-medium text-[var(--color-muted-text)] group-hover:text-[var(--color-primary)] transition-colors"><T>{title}</T></p>
           <p className="text-3xl font-bold text-[var(--color-primary-text)] mt-1">{value}</p>
         </div>
         <div className="p-3 bg-red-50 text-[var(--color-primary)] rounded-full">

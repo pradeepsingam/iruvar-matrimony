@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { requireVerifiedMember } from "@/lib/member-auth"
 import { getProfileMatches } from "@/lib/matching"
 import { MatchCard } from "@/components/member/match-card"
@@ -23,7 +25,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Sparkles className="w-6 h-6 text-[var(--color-primary)]" />
-            <h1 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">Recommended Matches</h1>
+            <h1 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Recommended Matches"}</T></h1>
           </div>
           <p className="text-[var(--color-primary-text)]">
             {hasPreferences
@@ -33,7 +35,7 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
         </div>
         <div className="flex gap-3">
           <Link href="/member/preferences">
-            <Button variant="outline" className="gap-2"><SlidersHorizontal className="w-4 h-4" /> Edit Preferences</Button>
+            <Button variant="outline" className="gap-2"><SlidersHorizontal className="w-4 h-4" /><T>{" Edit Preferences"}</T></Button>
           </Link>
         </div>
       </div>
@@ -43,10 +45,10 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
           <MatchCard key={match.profile_id} match={match} />
         )) : (
           <div className="col-span-full py-20 text-center bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg">
-            <h3 className="font-serif font-bold text-lg text-[var(--color-primary-text)]">No more matches found.</h3>
-            <p className="text-[var(--color-muted-text)] mt-2">Try relaxing your partner preferences to see a wider range of profiles.</p>
+            <h3 className="font-serif font-bold text-lg text-[var(--color-primary-text)]"><T>{"No more matches found."}</T></h3>
+            <p className="text-[var(--color-muted-text)] mt-2"><T>{"Try relaxing your partner preferences to see a wider range of profiles."}</T></p>
             <Link href="/member/preferences">
-              <Button className="mt-4">Update Preferences</Button>
+              <Button className="mt-4"><T>{"Update Preferences"}</T></Button>
             </Link>
           </div>
         )}
@@ -56,10 +58,10 @@ export default async function MatchesPage({ searchParams }: { searchParams: Prom
       {(page > 1 || hasNextPage) && (
         <div className="flex justify-center pt-8 gap-2">
           {page > 1 && (
-            <a href={`?page=${page - 1}`}><Button variant="outline">Previous</Button></a>
+            <a href={`?page=${page - 1}`}><Button variant="outline"><T>{"Previous"}</T></Button></a>
           )}
           {hasNextPage && (
-            <a href={`?page=${page + 1}`}><Button variant="outline">Next</Button></a>
+            <a href={`?page=${page + 1}`}><Button variant="outline"><T>{"Next"}</T></Button></a>
           )}
         </div>
       )}

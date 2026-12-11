@@ -1,10 +1,13 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { Button } from "@/components/ui/button"
 import { Check, CheckCheck } from "lucide-react"
 import { markNotificationRead, markAllNotificationsRead } from "@/actions/member/notifications"
 
 export function NotificationItem({ notification }: { notification: any }) {
+  const { t } = useTranslation();
   const isUnread = !notification.read_at
 
   const handleRead = async () => {
@@ -27,7 +30,7 @@ export function NotificationItem({ notification }: { notification: any }) {
         </p>
       </div>
       {isUnread && (
-        <Button variant="ghost" size="sm" onClick={handleRead} className="h-8 text-xs text-[var(--color-primary)] hover:bg-red-100" title="Mark as read">
+        <Button variant="ghost" size="sm" onClick={handleRead} className="h-8 text-xs text-[var(--color-primary)] hover:bg-red-100" title={t("Mark as read")}>
           <Check className="w-4 h-4" />
         </Button>
       )}
@@ -38,7 +41,6 @@ export function NotificationItem({ notification }: { notification: any }) {
 export function MarkAllReadButton() {
   return (
     <Button variant="outline" size="sm" onClick={() => markAllNotificationsRead()} className="gap-2 text-xs">
-      <CheckCheck className="w-4 h-4" /> Mark all read
-    </Button>
+      <CheckCheck className="w-4 h-4" /><T>{" Mark all read"}</T></Button>
   )
 }

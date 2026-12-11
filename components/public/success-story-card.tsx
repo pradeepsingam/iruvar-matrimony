@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react"
 import { Calendar, ChevronLeft, ChevronRight, Heart, Sparkles } from "lucide-react"
 import { SuccessStory } from "@/schemas/success-story"
@@ -9,6 +11,7 @@ interface SuccessStoryCardProps {
 }
 
 export function PublicSuccessStoryCard({ story }: SuccessStoryCardProps) {
+  const { t, locale } = useTranslation();
   const [activePhotoIdx, setActivePhotoIdx] = useState(0)
   const [isExpanded, setIsExpanded] = useState(false)
 
@@ -23,7 +26,7 @@ export function PublicSuccessStoryCard({ story }: SuccessStoryCardProps) {
     setActivePhotoIdx((prev) => (prev - 1 + photos.length) % photos.length)
   }
 
-  const formattedDate = new Date(story.published_date).toLocaleDateString("en-US", {
+  const formattedDate = new Date(story.published_date).toLocaleDateString(locale === "ta" ? "ta-LK" : "en-US", {
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -44,14 +47,14 @@ export function PublicSuccessStoryCard({ story }: SuccessStoryCardProps) {
               <button
                 onClick={handlePrev}
                 className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-xs transition-colors"
-                aria-label="Previous photo"
+                aria-label={t("Previous photo")}
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={handleNext}
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-xs transition-colors"
-                aria-label="Next photo"
+                aria-label={t("Next photo")}
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -65,7 +68,7 @@ export function PublicSuccessStoryCard({ story }: SuccessStoryCardProps) {
                         ? "bg-white w-5"
                         : "bg-white/60 hover:bg-white/90"
                     }`}
-                    aria-label={`Go to slide ${idx + 1}`}
+                    aria-label={t("Go to slide {number}", { number: idx + 1 })}
                   />
                 ))}
               </div>
@@ -83,9 +86,7 @@ export function PublicSuccessStoryCard({ story }: SuccessStoryCardProps) {
             <span>{formattedDate}</span>
           </div>
           <span className="flex items-center gap-1 text-[var(--color-secondary-gold)] font-semibold uppercase tracking-wider text-[10px]">
-            <Sparkles className="w-3.5 h-3.5" />
-            Iruvar Union
-          </span>
+            <Sparkles className="w-3.5 h-3.5" /><T>{"Iruvar Union"}</T></span>
         </div>
 
         {/* Heading */}
@@ -109,7 +110,7 @@ export function PublicSuccessStoryCard({ story }: SuccessStoryCardProps) {
               onClick={() => setIsExpanded(!isExpanded)}
               className="text-xs font-bold text-[var(--color-primary)] hover:underline inline-flex items-center gap-1 mt-1 cursor-pointer"
             >
-              {isExpanded ? "Show less" : "Read full story &rarr;"}
+              {isExpanded ? t("Show less") : t("Read full story →")}
             </button>
           )}
         </div>

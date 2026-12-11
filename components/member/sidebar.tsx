@@ -1,5 +1,7 @@
 "use client"
 
+import { T } from "@/components/i18n/language-provider";
+
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -48,25 +50,21 @@ export function MemberSidebar({ isRestricted, isAdmin = false }: { isRestricted:
               )}
             >
               <item.icon className={cn("w-5 h-5", isActive ? "text-[var(--color-primary)]" : "text-[var(--color-muted-text)]")} />
-              {item.name}
+              <T>{item.name}</T>
             </Link>
           )
         }) : (
-          <div className="px-3 py-2 text-sm text-[var(--color-muted-text)]">
-            Complete verification to access all features.
-          </div>
+          <div className="px-3 py-2 text-sm text-[var(--color-muted-text)]"><T>{"Complete verification to access all features."}</T></div>
         )}
       </div>
       
       <div className="p-4 border-t border-[var(--color-border)] space-y-1">
         {isAdmin && (
           <Link href="/admin/dashboard" className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors mb-2">
-            <Sliders className="w-5 h-5 text-white" /> Admin Portal
-          </Link>
+            <Sliders className="w-5 h-5 text-white" /><T>{" Admin Portal"}</T></Link>
         )}
         <Link href="/member/settings" className="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium text-[var(--color-primary-text)] hover:bg-[var(--color-background)] hover:text-[var(--color-primary)]">
-          <Settings className="w-5 h-5 text-[var(--color-muted-text)]" /> Settings
-        </Link>
+          <Settings className="w-5 h-5 text-[var(--color-muted-text)]" /><T>{" Settings"}</T></Link>
       </div>
     </>
   )

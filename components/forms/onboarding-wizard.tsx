@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -50,13 +52,13 @@ export function OnboardingWizard({ profileId, initialStep, referenceData, initia
   return (
     <div className="max-w-2xl mx-auto p-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-sm">
       <div className="mb-8">
-        <h2 className="text-2xl font-serif text-[var(--color-primary)] font-bold">Step {currentStep} of 11</h2>
+        <h2 className="text-2xl font-serif text-[var(--color-primary)] font-bold"><T>{"Step "}</T>{currentStep}<T>{" of 11"}</T></h2>
         <div className="w-full bg-gray-200 h-1 mt-2">
           <div className="bg-[var(--color-primary)] h-1 transition-all" style={{ width: `${(currentStep / 11) * 100}%` }}></div>
         </div>
       </div>
 
-      {error && <div className="mb-6 p-3 bg-red-50 text-red-700 text-sm border border-red-200 rounded-sm">{error}</div>}
+      {error && <div className="mb-6 p-3 bg-red-50 text-red-700 text-sm border border-red-200 rounded-sm"><T>{error}</T></div>}
 
       {currentStep === 1 && <Step1Personal defaultValues={initialData} refData={referenceData} onNext={(d: any) => handleNext(actions.saveStep1, d)} />}
       {currentStep === 2 && <Step2Religion defaultValues={initialData} refData={referenceData} onNext={(d: any) => handleNext(actions.saveStep2, d)} onBack={handleBack} />}
@@ -75,63 +77,64 @@ export function OnboardingWizard({ profileId, initialStep, referenceData, initia
 
 // ---- STEP 1 ----
 function Step1Personal({ defaultValues, refData, onNext }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit } = useForm({ resolver: zodResolver(step1PersonalSchema), defaultValues })
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Personal Details</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Personal Details"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label>Profile Created For (Optional)</Label>
+          <Label><T>{"Profile Created For (Optional)"}</T></Label>
           <Select {...register("profile_created_for")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Self">Self</option>
-            <option value="Son">Son</option>
-            <option value="Daughter">Daughter</option>
-            <option value="Brother">Brother</option>
-            <option value="Sister">Sister</option>
-            <option value="Relative">Relative</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Self"><T>{"Self"}</T></option>
+            <option value="Son"><T>{"Son"}</T></option>
+            <option value="Daughter"><T>{"Daughter"}</T></option>
+            <option value="Brother"><T>{"Brother"}</T></option>
+            <option value="Sister"><T>{"Sister"}</T></option>
+            <option value="Relative"><T>{"Relative"}</T></option>
           </Select>
         </div>
         <div>
-          <Label>Gender (Optional)</Label>
+          <Label><T>{"Gender (Optional)"}</T></Label>
           <Select {...register("gender")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Male"><T>{"Male"}</T></option>
+            <option value="Female"><T>{"Female"}</T></option>
           </Select>
         </div>
         <div>
-          <Label>First Name</Label>
-          <Input {...register("first_name")} placeholder="First name" />
+          <Label><T>{"First Name"}</T></Label>
+          <Input {...register("first_name")} placeholder={t("First name")} />
         </div>
         <div>
-          <Label>Last Name</Label>
-          <Input {...register("last_name")} placeholder="Last name" />
+          <Label><T>{"Last Name"}</T></Label>
+          <Input {...register("last_name")} placeholder={t("Last name")} />
         </div>
         <div>
-          <Label>Date of Birth</Label>
+          <Label><T>{"Date of Birth"}</T></Label>
           <Input type="date" {...register("date_of_birth")} />
         </div>
         <div>
-          <Label>Marital Status</Label>
+          <Label><T>{"Marital Status"}</T></Label>
           <Select {...register("marital_status")}>
-            <option value="">Select (or skip)...</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
             {refData.marital_statuses?.map((opt: any) => (
               <option key={opt.id} value={opt.name}>{opt.name}</option>
             ))}
           </Select>
         </div>
         <div>
-          <Label>Height (cm)</Label>
-          <Input type="number" {...register("height_cm")} placeholder="e.g. 165" />
+          <Label><T>{"Height (cm)"}</T></Label>
+          <Input type="number" {...register("height_cm")} placeholder={t("e.g. 165")} />
         </div>
         <div>
-          <Label>Mother Tongue</Label>
+          <Label><T>{"Mother Tongue"}</T></Label>
           <Select {...register("mother_tongue")}>
-            <option value="">Select (or skip)...</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
             {refData.mother_tongues?.map((opt: any) => (
               <option key={opt.id} value={opt.name}>{opt.name}</option>
             ))}
@@ -139,8 +142,8 @@ function Step1Personal({ defaultValues, refData, onNext }: any) {
         </div>
       </div>
       <div className="flex justify-end items-center gap-2 pt-4">
-        <Button type="button" variant="ghost" onClick={() => onNext({})}>Skip</Button>
-        <Button type="submit">Continue</Button>
+        <Button type="button" variant="ghost" onClick={() => onNext({})}><T>{"Skip"}</T></Button>
+        <Button type="submit"><T>{"Continue"}</T></Button>
       </div>
     </form>
   )
@@ -148,6 +151,7 @@ function Step1Personal({ defaultValues, refData, onNext }: any) {
 
 // ---- STEP 2 ----
 function Step2Religion({ defaultValues, refData, onNext, onBack }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit, watch } = useForm({
     resolver: zodResolver(step2ReligionSchema),
     defaultValues: {
@@ -199,47 +203,45 @@ function Step2Religion({ defaultValues, refData, onNext, onBack }: any) {
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Religion & Community</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Religion & Community"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label>Religion (Optional)</Label>
+          <Label><T>{"Religion (Optional)"}</T></Label>
           <Select {...register("religion_id")}>
-            <option value="">Select (or skip)...</option>
-            {religions.map((r: any) => <option key={r.id} value={r.id}>{r.name}</option>)}
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            {religions.map((r: any) => <option key={r.id} value={r.id}><T>{r.name}</T></option>)}
           </Select>
         </div>
         <div>
-          <Label>Denomination (Optional)</Label>
+          <Label><T>{"Denomination (Optional)"}</T></Label>
           <Select {...register("denomination_id")}>
-            <option value="">Select (or skip)...</option>
-            {denominations.map((d: any) => <option key={d.id} value={d.id}>{d.name}</option>)}
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            {denominations.map((d: any) => <option key={d.id} value={d.id}><T>{d.name}</T></option>)}
           </Select>
         </div>
         <div>
-          <Label>Community (Optional)</Label>
+          <Label><T>{"Community (Optional)"}</T></Label>
           <Select {...register("community_id")}>
-            <option value="">Select (or skip)...</option>
-            {communities.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            {communities.map((c: any) => <option key={c.id} value={c.id}><T>{c.name}</T></option>)}
           </Select>
         </div>
         <div>
-          <Label>Sub Community (Optional)</Label>
-          <Input {...register("sub_community")} placeholder="e.g. Sub-caste / Clan (optional)" />
+          <Label><T>{"Sub Community (Optional)"}</T></Label>
+          <Input {...register("sub_community")} placeholder={t("e.g. Sub-caste / Clan (optional)")} />
         </div>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
           <Button
             type="button"
             variant="ghost"
             onClick={() => onNext({ religion_id: null, denomination_id: null, community_id: null, sub_community: null })}
-          >
-            Skip
-          </Button>
-          <Button type="submit">Continue</Button>
+          ><T>{"Skip"}</T></Button>
+          <Button type="submit"><T>{"Continue"}</T></Button>
         </div>
       </div>
     </form>
@@ -248,6 +250,7 @@ function Step2Religion({ defaultValues, refData, onNext, onBack }: any) {
 
 // ---- STEP 3 ----
 function Step3Location({ defaultValues, refData, onNext, onBack }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit } = useForm({ resolver: zodResolver(step3LocationSchema), defaultValues })
 
   const countries = (refData?.countries && refData.countries.length > 0) ? refData.countries : [
@@ -265,39 +268,39 @@ function Step3Location({ defaultValues, refData, onNext, onBack }: any) {
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Location</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Location"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label>Current Country</Label>
+          <Label><T>{"Current Country"}</T></Label>
           <Select {...register("current_country")}>
-            <option value="">Select (or skip)...</option>
-            {countries.map((c: any) => <option key={c.id} value={c.name}>{c.name}</option>)}
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            {countries.map((c: any) => <option key={c.id} value={c.name}><T>{c.name}</T></option>)}
           </Select>
         </div>
         <div>
-          <Label>Current District/State</Label>
-          <Input {...register("current_district")} placeholder="e.g. Northern Province" />
+          <Label><T>{"Current District/State"}</T></Label>
+          <Input {...register("current_district")} placeholder={t("e.g. Northern Province")} />
         </div>
         <div>
-          <Label>Current City</Label>
-          <Input {...register("current_city")} placeholder="e.g. Jaffna" />
+          <Label><T>{"Current City"}</T></Label>
+          <Input {...register("current_city")} placeholder={t("e.g. Jaffna")} />
         </div>
         <div>
-          <Label>Hometown</Label>
-          <Input {...register("hometown")} placeholder="e.g. Jaffna" />
+          <Label><T>{"Hometown"}</T></Label>
+          <Input {...register("hometown")} placeholder={t("e.g. Jaffna")} />
         </div>
         <div className="col-span-2">
-          <Label>Family Origin (Optional)</Label>
-          <Input {...register("family_origin")} placeholder="e.g. Jaffna, Colombo, Batticaloa" />
+          <Label><T>{"Family Origin (Optional)"}</T></Label>
+          <Input {...register("family_origin")} placeholder={t("e.g. Jaffna, Colombo, Batticaloa")} />
         </div>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext({})}>Skip</Button>
-          <Button type="submit">Continue</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext({})}><T>{"Skip"}</T></Button>
+          <Button type="submit"><T>{"Continue"}</T></Button>
         </div>
       </div>
     </form>
@@ -306,50 +309,51 @@ function Step3Location({ defaultValues, refData, onNext, onBack }: any) {
 
 // ---- STEP 4 ----
 function Step4Education({ defaultValues, onNext, onBack }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit } = useForm({ resolver: zodResolver(step4EducationCareerSchema), defaultValues })
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Education & Career</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Education & Career"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label>Highest Qualification</Label>
+          <Label><T>{"Highest Qualification"}</T></Label>
           <Select {...register("qualification_level")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Bachelors">Bachelors</option>
-            <option value="Masters">Masters</option>
-            <option value="Doctorate">Doctorate</option>
-            <option value="Diploma">Diploma</option>
-            <option value="High School">High School</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Bachelors"><T>{"Bachelors"}</T></option>
+            <option value="Masters"><T>{"Masters"}</T></option>
+            <option value="Doctorate"><T>{"Doctorate"}</T></option>
+            <option value="Diploma"><T>{"Diploma"}</T></option>
+            <option value="High School"><T>{"High School"}</T></option>
           </Select>
         </div>
-        <div><Label>Degree Details</Label><Input {...register("degree")} placeholder="e.g. B.Sc in Computer Science" /></div>
-        <div className="col-span-2"><Label>Institution</Label><Input {...register("institution")} placeholder="e.g. University of Moratuwa" /></div>
+        <div><Label><T>{"Degree Details"}</T></Label><Input {...register("degree")} placeholder={t("e.g. B.Sc in Computer Science")} /></div>
+        <div className="col-span-2"><Label><T>{"Institution"}</T></Label><Input {...register("institution")} placeholder={t("e.g. University of Moratuwa")} /></div>
 
-        <div className="col-span-2 pt-4 border-t border-[var(--color-border)]"><h4 className="font-semibold text-sm">Employment</h4></div>
+        <div className="col-span-2 pt-4 border-t border-[var(--color-border)]"><h4 className="font-semibold text-sm"><T>{"Employment"}</T></h4></div>
 
         <div>
-          <Label>Employment Status</Label>
+          <Label><T>{"Employment Status"}</T></Label>
           <Select {...register("employment_status")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Employed">Employed Private Sector</option>
-            <option value="Government">Employed Government Sector</option>
-            <option value="Business">Business / Self-Employed</option>
-            <option value="Not Working">Not Working</option>
-            <option value="Student">Student</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Employed"><T>{"Employed Private Sector"}</T></option>
+            <option value="Government"><T>{"Employed Government Sector"}</T></option>
+            <option value="Business"><T>{"Business / Self-Employed"}</T></option>
+            <option value="Not Working"><T>{"Not Working"}</T></option>
+            <option value="Student"><T>{"Student"}</T></option>
           </Select>
         </div>
-        <div><Label>Occupation</Label><Input {...register("occupation")} placeholder="e.g. Software Engineer" /></div>
-        <div><Label>Job Title</Label><Input {...register("job_title")} placeholder="e.g. Senior Tech Lead" /></div>
-        <div><Label>Employer / Company</Label><Input {...register("employer")} placeholder="e.g. Assista" /></div>
+        <div><Label><T>{"Occupation"}</T></Label><Input {...register("occupation")} placeholder={t("e.g. Software Engineer")} /></div>
+        <div><Label><T>{"Job Title"}</T></Label><Input {...register("job_title")} placeholder={t("e.g. Senior Tech Lead")} /></div>
+        <div><Label><T>{"Employer / Company"}</T></Label><Input {...register("employer")} placeholder={t("e.g. Assista")} /></div>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext({})}>Skip</Button>
-          <Button type="submit">Continue</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext({})}><T>{"Skip"}</T></Button>
+          <Button type="submit"><T>{"Continue"}</T></Button>
         </div>
       </div>
     </form>
@@ -358,54 +362,55 @@ function Step4Education({ defaultValues, onNext, onBack }: any) {
 
 // ---- STEP 5 ----
 function Step5Family({ defaultValues, onNext, onBack }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit } = useForm({ resolver: zodResolver(step5FamilySchema), defaultValues })
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Family Information</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Family Information"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <Label>Father's Status</Label>
+          <Label><T>{"Father's Status"}</T></Label>
           <Select {...register("father_status")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Employed">Employed</option>
-            <option value="Retired">Retired</option>
-            <option value="Business">Business</option>
-            <option value="Passed Away">Passed Away</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Employed"><T>{"Employed"}</T></option>
+            <option value="Retired"><T>{"Retired"}</T></option>
+            <option value="Business"><T>{"Business"}</T></option>
+            <option value="Passed Away"><T>{"Passed Away"}</T></option>
           </Select>
         </div>
-        <div><Label>Father's Occupation</Label><Input {...register("father_occupation")} /></div>
+        <div><Label><T>{"Father's Occupation"}</T></Label><Input {...register("father_occupation")} /></div>
         <div>
-          <Label>Mother's Status</Label>
+          <Label><T>{"Mother's Status"}</T></Label>
           <Select {...register("mother_status")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Housewife">Housewife</option>
-            <option value="Employed">Employed</option>
-            <option value="Retired">Retired</option>
-            <option value="Passed Away">Passed Away</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Housewife"><T>{"Housewife"}</T></option>
+            <option value="Employed"><T>{"Employed"}</T></option>
+            <option value="Retired"><T>{"Retired"}</T></option>
+            <option value="Passed Away"><T>{"Passed Away"}</T></option>
           </Select>
         </div>
-        <div><Label>Mother's Occupation</Label><Input {...register("mother_occupation")} /></div>
-        <div><Label>Number of Siblings</Label><Input type="number" {...register("siblings_count")} placeholder="0" /></div>
+        <div><Label><T>{"Mother's Occupation"}</T></Label><Input {...register("mother_occupation")} /></div>
+        <div><Label><T>{"Number of Siblings"}</T></Label><Input type="number" {...register("siblings_count")} placeholder="0" /></div>
         <div>
-          <Label>Family Values</Label>
+          <Label><T>{"Family Values"}</T></Label>
           <Select {...register("family_values")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Orthodox">Orthodox</option>
-            <option value="Traditional">Traditional</option>
-            <option value="Moderate">Moderate</option>
-            <option value="Liberal">Liberal</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Orthodox"><T>{"Orthodox"}</T></option>
+            <option value="Traditional"><T>{"Traditional"}</T></option>
+            <option value="Moderate"><T>{"Moderate"}</T></option>
+            <option value="Liberal"><T>{"Liberal"}</T></option>
           </Select>
         </div>
-        <div className="col-span-2"><Label>About Family</Label><Textarea {...register("family_description")} placeholder="Brief family background (optional)..." /></div>
+        <div className="col-span-2"><Label><T>{"About Family"}</T></Label><Textarea {...register("family_description")} placeholder={t("Brief family background (optional)...")} /></div>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext({})}>Skip</Button>
-          <Button type="submit">Continue</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext({})}><T>{"Skip"}</T></Button>
+          <Button type="submit"><T>{"Continue"}</T></Button>
         </div>
       </div>
     </form>
@@ -418,44 +423,44 @@ function Step6Lifestyle({ defaultValues, onNext, onBack }: any) {
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Lifestyle Habits</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Lifestyle Habits"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
       <div className="grid grid-cols-1 gap-4">
         <div>
-          <Label>Diet</Label>
+          <Label><T>{"Diet"}</T></Label>
           <Select {...register("diet")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Vegetarian">Vegetarian</option>
-            <option value="Non-Vegetarian">Non-Vegetarian</option>
-            <option value="Eggetarian">Eggetarian</option>
-            <option value="Vegan">Vegan</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Vegetarian"><T>{"Vegetarian"}</T></option>
+            <option value="Non-Vegetarian"><T>{"Non-Vegetarian"}</T></option>
+            <option value="Eggetarian"><T>{"Eggetarian"}</T></option>
+            <option value="Vegan"><T>{"Vegan"}</T></option>
           </Select>
         </div>
         <div>
-          <Label>Smoking</Label>
+          <Label><T>{"Smoking"}</T></Label>
           <Select {...register("smoking")}>
-            <option value="">Select (or skip)...</option>
-            <option value="No">No</option>
-            <option value="Occasionally">Occasionally</option>
-            <option value="Yes">Yes</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="No"><T>{"No"}</T></option>
+            <option value="Occasionally"><T>{"Occasionally"}</T></option>
+            <option value="Yes"><T>{"Yes"}</T></option>
           </Select>
         </div>
         <div>
-          <Label>Drinking</Label>
+          <Label><T>{"Drinking"}</T></Label>
           <Select {...register("drinking")}>
-            <option value="">Select (or skip)...</option>
-            <option value="No">No</option>
-            <option value="Socially">Socially</option>
-            <option value="Yes">Yes</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="No"><T>{"No"}</T></option>
+            <option value="Socially"><T>{"Socially"}</T></option>
+            <option value="Yes"><T>{"Yes"}</T></option>
           </Select>
         </div>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext({})}>Skip</Button>
-          <Button type="submit">Continue</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext({})}><T>{"Skip"}</T></Button>
+          <Button type="submit"><T>{"Continue"}</T></Button>
         </div>
       </div>
     </form>
@@ -464,6 +469,7 @@ function Step6Lifestyle({ defaultValues, onNext, onBack }: any) {
 
 // ---- STEP 7 ----
 function Step7Horoscope({ defaultValues, onNext, onBack, profileId }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit } = useForm({ resolver: zodResolver(step7HoroscopeSchema), defaultValues })
   const [file, setFile] = useState<File | null>(null)
   const [isUploading, setIsUploading] = useState(false)
@@ -492,57 +498,57 @@ function Step7Horoscope({ defaultValues, onNext, onBack, profileId }: any) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Horoscope Details</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Horoscope Details"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
-      <p className="text-sm text-[var(--color-muted-text)]">Leave blank if not applicable.</p>
+      <p className="text-sm text-[var(--color-muted-text)]"><T>{"Leave blank if not applicable."}</T></p>
 
-      {error && <div className="text-sm text-red-600 bg-red-50 p-3 rounded-md">{error}</div>}
+      {error && <div className="text-sm text-red-600 bg-red-50 p-3 rounded-md"><T>{error}</T></div>}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div><Label>Time of Birth</Label><Input type="time" {...register("birth_time")} /></div>
-        <div><Label>Place of Birth</Label><Input {...register("birth_place")} /></div>
+        <div><Label><T>{"Time of Birth"}</T></Label><Input type="time" {...register("birth_time")} /></div>
+        <div><Label><T>{"Place of Birth"}</T></Label><Input {...register("birth_place")} /></div>
         <div>
-          <Label>Rasi (Moon Sign)</Label>
+          <Label><T>{"Rasi (Moon Sign)"}</T></Label>
           <Select {...register("rasi")}>
-            <option value="">Select (or skip)...</option>
-            <option value="Mesham">Mesham</option>
-            <option value="Rishabam">Rishabam</option>
-            <option value="Mithunam">Mithunam</option>
-            <option value="Kadagam">Kadagam</option>
-            <option value="Simmam">Simmam</option>
-            <option value="Kanni">Kanni</option>
-            <option value="Thulaam">Thulaam</option>
-            <option value="Viruchigam">Viruchigam</option>
-            <option value="Dhanusu">Dhanusu</option>
-            <option value="Magaram">Magaram</option>
-            <option value="Kumbam">Kumbam</option>
-            <option value="Meenam">Meenam</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="Mesham"><T>{"Mesham"}</T></option>
+            <option value="Rishabam"><T>{"Rishabam"}</T></option>
+            <option value="Mithunam"><T>{"Mithunam"}</T></option>
+            <option value="Kadagam"><T>{"Kadagam"}</T></option>
+            <option value="Simmam"><T>{"Simmam"}</T></option>
+            <option value="Kanni"><T>{"Kanni"}</T></option>
+            <option value="Thulaam"><T>{"Thulaam"}</T></option>
+            <option value="Viruchigam"><T>{"Viruchigam"}</T></option>
+            <option value="Dhanusu"><T>{"Dhanusu"}</T></option>
+            <option value="Magaram"><T>{"Magaram"}</T></option>
+            <option value="Kumbam"><T>{"Kumbam"}</T></option>
+            <option value="Meenam"><T>{"Meenam"}</T></option>
           </Select>
         </div>
-        <div><Label>Nakshatra (Star)</Label><Input {...register("nakshatra")} placeholder="e.g. Rohini, Ashwini" /></div>
+        <div><Label><T>{"Nakshatra (Star)"}</T></Label><Input {...register("nakshatra")} placeholder={t("e.g. Rohini, Ashwini")} /></div>
         <div className="col-span-2">
-          <Label>Dosham</Label>
+          <Label><T>{"Dosham"}</T></Label>
           <Select {...register("dosham")}>
-            <option value="">Select (or skip)...</option>
-            <option value="No Dosham">No Dosham</option>
-            <option value="Chevvai Dosham">Chevvai Dosham</option>
-            <option value="Sarpa Dosham">Sarpa Dosham</option>
+            <option value=""><T>{"Select (or skip)..."}</T></option>
+            <option value="No Dosham"><T>{"No Dosham"}</T></option>
+            <option value="Chevvai Dosham"><T>{"Chevvai Dosham"}</T></option>
+            <option value="Sarpa Dosham"><T>{"Sarpa Dosham"}</T></option>
           </Select>
         </div>
         <div className="col-span-2 pt-4 border-t border-[var(--color-border)]">
-          <Label>Upload Horoscope Document (Optional)</Label>
+          <Label><T>{"Upload Horoscope Document (Optional)"}</T></Label>
           <div className="mt-2 p-4 border border-[var(--color-border)] rounded-sm bg-[var(--color-surface)]">
             <Input type="file" accept="image/*,.pdf" onChange={(e) => setFile(e.target.files?.[0] || null)} />
-            <p className="text-xs text-[var(--color-muted-text)] mt-2">Stored securely in our private bucket. PDF, JPG, PNG.</p>
+            <p className="text-xs text-[var(--color-muted-text)] mt-2"><T>{"Stored securely in our private bucket. PDF, JPG, PNG."}</T></p>
           </div>
         </div>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack} disabled={isUploading}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack} disabled={isUploading}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext({})} disabled={isUploading}>Skip</Button>
-          <Button type="submit" disabled={isUploading}>{isUploading ? "Saving..." : "Continue"}</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext({})} disabled={isUploading}><T>{"Skip"}</T></Button>
+          <Button type="submit" disabled={isUploading}>{isUploading ? t("Saving...") : t("Continue")}</Button>
         </div>
       </div>
     </form>
@@ -551,28 +557,29 @@ function Step7Horoscope({ defaultValues, onNext, onBack, profileId }: any) {
 
 // ---- STEP 8 ----
 function Step8About({ defaultValues, onNext, onBack }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit } = useForm({ resolver: zodResolver(step8AboutSchema), defaultValues })
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">About You</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"About You"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
       <div className="grid grid-cols-1 gap-4">
         <div>
-          <Label>Profile Description (Bio)</Label>
-          <Textarea {...register("bio")} placeholder="Describe your personality, interests, and lifestyle..." className="h-32" />
+          <Label><T>{"Profile Description (Bio)"}</T></Label>
+          <Textarea {...register("bio")} placeholder={t("Describe your personality, interests, and lifestyle...")} className="h-32" />
         </div>
         <div>
-          <Label>Expectations (Optional)</Label>
-          <Textarea {...register("expectations_text")} placeholder="What are you looking for in a partner?" className="h-24" />
+          <Label><T>{"Expectations (Optional)"}</T></Label>
+          <Textarea {...register("expectations_text")} placeholder={t("What are you looking for in a partner?")} className="h-24" />
         </div>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext({})}>Skip</Button>
-          <Button type="submit">Continue</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext({})}><T>{"Skip"}</T></Button>
+          <Button type="submit"><T>{"Continue"}</T></Button>
         </div>
       </div>
     </form>
@@ -581,6 +588,7 @@ function Step8About({ defaultValues, onNext, onBack }: any) {
 
 // ---- STEP 9 ----
 function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
+  const { t } = useTranslation();
   const { register, handleSubmit, setValue, watch } = useForm({
     resolver: zodResolver(step9PreferencesSchema),
     defaultValues: {
@@ -660,29 +668,29 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
     <form onSubmit={handleSubmit(onNext)} className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Partner Preferences</h3>
-          <p className="text-xs text-[var(--color-muted-text)] mt-0.5">Define your ideal match criteria. All fields are optional.</p>
+          <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Partner Preferences"}</T></h3>
+          <p className="text-xs text-[var(--color-muted-text)] mt-0.5"><T>{"Define your ideal match criteria. All fields are optional."}</T></p>
         </div>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
 
       {/* Age & Height */}
       <div className="space-y-3 p-4 bg-[var(--color-background)] rounded border border-[var(--color-border)]">
-        <h4 className="text-sm font-semibold text-[var(--color-primary)]">Age & Height Criteria</h4>
+        <h4 className="text-sm font-semibold text-[var(--color-primary)]"><T>{"Age & Height Criteria"}</T></h4>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div><Label className="text-xs">Min Age</Label><Input type="number" {...register("age_min")} placeholder="e.g. 21" /></div>
-          <div><Label className="text-xs">Max Age</Label><Input type="number" {...register("age_max")} placeholder="e.g. 35" /></div>
-          <div><Label className="text-xs">Min Height (cm)</Label><Input type="number" {...register("height_min_cm")} placeholder="e.g. 150" /></div>
-          <div><Label className="text-xs">Max Height (cm)</Label><Input type="number" {...register("height_max_cm")} placeholder="e.g. 195" /></div>
+          <div><Label className="text-xs"><T>{"Min Age"}</T></Label><Input type="number" {...register("age_min")} placeholder={t("e.g. 21")} /></div>
+          <div><Label className="text-xs"><T>{"Max Age"}</T></Label><Input type="number" {...register("age_max")} placeholder={t("e.g. 35")} /></div>
+          <div><Label className="text-xs"><T>{"Min Height (cm)"}</T></Label><Input type="number" {...register("height_min_cm")} placeholder={t("e.g. 150")} /></div>
+          <div><Label className="text-xs"><T>{"Max Height (cm)"}</T></Label><Input type="number" {...register("height_max_cm")} placeholder={t("e.g. 195")} /></div>
         </div>
       </div>
 
       {/* Caste / Community */}
       <div className="space-y-2 p-4 bg-[var(--color-background)] rounded border border-[var(--color-border)]">
         <div className="flex justify-between items-center">
-          <Label className="text-sm font-semibold text-[var(--color-primary)]">Preferred Caste / Community</Label>
+          <Label className="text-sm font-semibold text-[var(--color-primary)]"><T>{"Preferred Caste / Community"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedCommunities.length === 0 ? "Any Caste / Open to all" : `${selectedCommunities.length} selected`}
+            {selectedCommunities.length === 0 ? t("Any Caste / Open to all") : t("{count} selected", { count: selectedCommunities.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -690,9 +698,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
             type="button"
             onClick={() => setAny("community_ids")}
             className={`${chipBase} ${selectedCommunities.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Caste / Open to all
-          </button>
+          ><T>{"Any Caste / Open to all"}</T></button>
           {communities.map((c: any) => {
             const active = selectedCommunities.includes(c.id)
             return (
@@ -703,7 +709,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {c.name}
+                <T>{c.name}</T>
               </button>
             )
           })}
@@ -713,9 +719,9 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
       {/* Religion */}
       <div className="space-y-2 p-4 bg-[var(--color-background)] rounded border border-[var(--color-border)]">
         <div className="flex justify-between items-center">
-          <Label className="text-sm font-semibold text-[var(--color-primary)]">Preferred Religion</Label>
+          <Label className="text-sm font-semibold text-[var(--color-primary)]"><T>{"Preferred Religion"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedReligions.length === 0 ? "Any Religion / Open to all" : `${selectedReligions.length} selected`}
+            {selectedReligions.length === 0 ? t("Any Religion / Open to all") : t("{count} selected", { count: selectedReligions.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -723,9 +729,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
             type="button"
             onClick={() => setAny("religion_ids")}
             className={`${chipBase} ${selectedReligions.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Religion
-          </button>
+          ><T>{"Any Religion"}</T></button>
           {religions.map((r: any) => {
             const active = selectedReligions.includes(r.id)
             return (
@@ -736,7 +740,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {r.name}
+                <T>{r.name}</T>
               </button>
             )
           })}
@@ -746,9 +750,9 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
       {/* Language */}
       <div className="space-y-2 p-4 bg-[var(--color-background)] rounded border border-[var(--color-border)]">
         <div className="flex justify-between items-center">
-          <Label className="text-sm font-semibold text-[var(--color-primary)]">Preferred Language / Mother Tongue</Label>
+          <Label className="text-sm font-semibold text-[var(--color-primary)]"><T>{"Preferred Language / Mother Tongue"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedLanguages.length === 0 ? "Any Language" : `${selectedLanguages.length} selected`}
+            {selectedLanguages.length === 0 ? t("Any Language") : t("{count} selected", { count: selectedLanguages.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -756,9 +760,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
             type="button"
             onClick={() => setAny("mother_tongues")}
             className={`${chipBase} ${selectedLanguages.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Language
-          </button>
+          ><T>{"Any Language"}</T></button>
           {languages.map((l: string) => {
             const active = selectedLanguages.includes(l)
             return (
@@ -769,7 +771,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {l}
+                <T>{l}</T>
               </button>
             )
           })}
@@ -779,9 +781,9 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
       {/* Country Living */}
       <div className="space-y-2 p-4 bg-[var(--color-background)] rounded border border-[var(--color-border)]">
         <div className="flex justify-between items-center">
-          <Label className="text-sm font-semibold text-[var(--color-primary)]">Country Living / Preferred Countries</Label>
+          <Label className="text-sm font-semibold text-[var(--color-primary)]"><T>{"Country Living / Preferred Countries"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedCountries.length === 0 ? "Any Country" : `${selectedCountries.length} selected`}
+            {selectedCountries.length === 0 ? t("Any Country") : t("{count} selected", { count: selectedCountries.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -789,9 +791,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
             type="button"
             onClick={() => setAny("countries")}
             className={`${chipBase} ${selectedCountries.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Country
-          </button>
+          ><T>{"Any Country"}</T></button>
           {countries.map((c: any) => {
             const active = selectedCountries.includes(c.name)
             return (
@@ -802,7 +802,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {c.name}
+                <T>{c.name}</T>
               </button>
             )
           })}
@@ -810,10 +810,10 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
       </div>
 
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext({})}>Skip</Button>
-          <Button type="submit">Continue</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext({})}><T>{"Skip"}</T></Button>
+          <Button type="submit"><T>{"Continue"}</T></Button>
         </div>
       </div>
     </form>
@@ -822,6 +822,7 @@ function Step9Preferences({ defaultValues, refData, onNext, onBack }: any) {
 
 // ---- STEP 10 ----
 function Step10Photos({ profileId, onNext, onBack }: any) {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null)
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -854,18 +855,18 @@ function Step10Photos({ profileId, onNext, onBack }: any) {
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
-        <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Upload Primary Photo</h3>
-        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded">Optional / Skippable</span>
+        <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Upload Primary Photo"}</T></h3>
+        <span className="text-xs text-[var(--color-muted-text)] bg-gray-100 px-2 py-1 rounded"><T>{"Optional / Skippable"}</T></span>
       </div>
 
-      {error && <div className="text-sm text-red-600 bg-red-50 p-3 rounded-md">{error}</div>}
+      {error && <div className="text-sm text-red-600 bg-red-50 p-3 rounded-md"><T>{error}</T></div>}
 
       <div className="p-8 border-2 border-dashed border-[var(--color-border)] rounded-md text-center text-[var(--color-muted-text)] bg-[var(--color-background)]">
         <Label htmlFor="photo-upload" className="cursor-pointer">
           <div className="flex flex-col items-center justify-center space-y-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
             <span className="font-medium text-[var(--color-primary)]">
-              {file ? file.name : "Click to select a photo"}
+              {file ? file.name : t("Click to select a photo")}
             </span>
           </div>
           <input
@@ -876,14 +877,14 @@ function Step10Photos({ profileId, onNext, onBack }: any) {
             onChange={(e) => setFile(e.target.files?.[0] || null)}
           />
         </Label>
-        <p className="text-xs mt-2">Max size: 5MB. Format: JPG, PNG, WEBP.</p>
+        <p className="text-xs mt-2"><T>{"Max size: 5MB. Format: JPG, PNG, WEBP."}</T></p>
       </div>
       <div className="flex justify-between items-center pt-4">
-        <Button type="button" variant="outline" onClick={onBack} disabled={isUploading}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack} disabled={isUploading}><T>{"Back"}</T></Button>
         <div className="flex items-center gap-2">
-          <Button type="button" variant="ghost" onClick={() => onNext()} disabled={isUploading}>Skip</Button>
+          <Button type="button" variant="ghost" onClick={() => onNext()} disabled={isUploading}><T>{"Skip"}</T></Button>
           <Button type="button" onClick={handleUploadAndNext} disabled={isUploading}>
-            {isUploading ? "Uploading..." : (file ? "Upload & Continue" : "Continue")}
+            {isUploading ? t("Uploading...") : (file ? "Upload & Continue" : "Continue")}
           </Button>
         </div>
       </div>
@@ -895,6 +896,7 @@ function Step10Photos({ profileId, onNext, onBack }: any) {
 import { useRouter } from "next/navigation"
 
 function Step11Review({ profileId, onBack, isSaving, setIsSaving }: any) {
+  const { t } = useTranslation();
   const router = useRouter()
 
   const handleFinalSubmit = async () => {
@@ -908,18 +910,18 @@ function Step11Review({ profileId, onBack, isSaving, setIsSaving }: any) {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-xl font-serif text-[var(--color-primary-text)]">Final Review</h3>
-      <p className="text-[var(--color-muted-text)]">Please review your information. Once submitted, your profile will be reviewed by an administrator before it becomes visible in the directory.</p>
+      <h3 className="text-xl font-serif text-[var(--color-primary-text)]"><T>{"Final Review"}</T></h3>
+      <p className="text-[var(--color-muted-text)]"><T>{"Please review your information. Once submitted, your profile will be reviewed by an administrator before it becomes visible in the directory."}</T></p>
 
       <div className="p-4 bg-[var(--color-background)] rounded-sm border border-[var(--color-border)]">
-        <p className="font-medium text-[var(--color-primary)]">Ready to submit?</p>
-        <p className="text-sm mt-1">Make sure all details are accurate.</p>
+        <p className="font-medium text-[var(--color-primary)]"><T>{"Ready to submit?"}</T></p>
+        <p className="text-sm mt-1"><T>{"Make sure all details are accurate."}</T></p>
       </div>
 
       <div className="flex justify-between pt-4">
-        <Button type="button" variant="outline" onClick={onBack} disabled={isSaving}>Back</Button>
+        <Button type="button" variant="outline" onClick={onBack} disabled={isSaving}><T>{"Back"}</T></Button>
         <Button type="button" onClick={handleFinalSubmit} disabled={isSaving}>
-          {isSaving ? "Submitting..." : "Submit Profile for Review"}
+          {isSaving ? t("Submitting...") : t("Submit Profile for Review")}
         </Button>
       </div>
     </div>

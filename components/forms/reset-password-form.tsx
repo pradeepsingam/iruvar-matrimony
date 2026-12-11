@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -14,6 +16,7 @@ import { Label } from "@/components/ui/label"
 type Values = z.infer<typeof setNewPasswordSchema>
 
 export function ResetPasswordForm({ email }: { email: string }) {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Values>({
@@ -32,10 +35,10 @@ export function ResetPasswordForm({ email }: { email: string }) {
   if (done) {
     return (
       <div className="text-center space-y-4">
-        <h2 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]">Password updated</h2>
-        <p className="text-sm text-[var(--color-muted-text)]">Your new password is set and you&rsquo;re signed in.</p>
+        <h2 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Password updated"}</T></h2>
+        <p className="text-sm text-[var(--color-muted-text)]"><T>{"Your new password is set and you’re signed in."}</T></p>
         <Link href="/member/dashboard">
-          <Button className="w-full">Continue</Button>
+          <Button className="w-full"><T>{"Continue"}</T></Button>
         </Link>
       </div>
     )
@@ -44,29 +47,29 @@ export function ResetPasswordForm({ email }: { email: string }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
       <div className="text-center">
-        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">Set a new password</h2>
-        {email && <p className="mt-2 text-sm text-[var(--color-muted-text)]">for {email}</p>}
+        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Set a new password"}</T></h2>
+        {email && <p className="mt-2 text-sm text-[var(--color-muted-text)]"><T>{"for "}</T>{email}</p>}
       </div>
 
       {error && (
         <div role="alert" className="p-3 text-sm text-[var(--color-primary)] bg-red-50 border border-red-200 rounded-md">
-          {error}
+          {t(error)}
         </div>
       )}
 
       <div className="space-y-1.5">
-        <Label htmlFor="password">New password</Label>
+        <Label htmlFor="password"><T>{"New password"}</T></Label>
         <Input id="password" type="password" autoComplete="new-password" {...register("password")} />
-        {errors.password && <p className="text-xs text-red-600">{errors.password.message}</p>}
+        {errors.password && <p className="text-xs text-red-600">{t(errors.password.message)}</p>}
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="confirm_password">Confirm new password</Label>
+        <Label htmlFor="confirm_password"><T>{"Confirm new password"}</T></Label>
         <Input id="confirm_password" type="password" autoComplete="new-password" {...register("confirm_password")} />
-        {errors.confirm_password && <p className="text-xs text-red-600">{errors.confirm_password.message}</p>}
+        {errors.confirm_password && <p className="text-xs text-red-600">{t(errors.confirm_password.message)}</p>}
       </div>
 
       <Button type="submit" className="w-full" disabled={isSubmitting}>
-        {isSubmitting ? "Saving..." : "Save new password"}
+        {isSubmitting ? t("Saving...") : t("Save new password")}
       </Button>
     </form>
   )

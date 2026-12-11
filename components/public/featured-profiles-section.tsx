@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -14,6 +16,7 @@ export function FeaturedProfilesSection({
   initialProfiles: HomepageMemberProfile[];
   pageSize?: number;
 }) {
+  const { t } = useTranslation();
   const [currentPage, setCurrentPage] = useState(1);
   const profiles = initialProfiles || [];
   const totalPages = Math.max(1, Math.ceil(profiles.length / pageSize));
@@ -41,9 +44,9 @@ export function FeaturedProfilesSection({
       <div className={styles.inner}>
         <div className={styles.heading}>
           <div>
-            <h2 id="featured-profiles-heading">Featured profiles</h2>
+            <h2 id="featured-profiles-heading"><T>{"Featured profiles"}</T></h2>
           </div>
-          <p>Register to view full profiles and express interest.</p>
+          <p><T>{"Register to view full profiles and express interest."}</T></p>
         </div>
         <div className={styles.grid}>
           {currentProfiles.map((profile) => (
@@ -52,14 +55,11 @@ export function FeaturedProfilesSection({
         </div>
         {totalPages > 1 && (
           <div className={styles.pagination}>
-            <p aria-live="polite">
-              Showing {startIndex + 1}–{endIndex} of {profiles.length} featured
-              members
-            </p>
-            <nav aria-label="Featured profiles pagination">
+            <p aria-live="polite">{t("Showing {start}–{end} of {total} featured members", { start: startIndex + 1, end: endIndex, total: profiles.length })}</p>
+            <nav aria-label={t("Featured profiles pagination")}>
               <button
                 type="button"
-                aria-label="Previous page"
+                aria-label={t("Previous page")}
                 disabled={validPage <= 1}
                 onClick={() => handlePageChange(validPage - 1)}
               >
@@ -69,7 +69,7 @@ export function FeaturedProfilesSection({
                 <button
                   type="button"
                   key={index}
-                  aria-label={`Page ${index + 1}`}
+                  aria-label={t("Page {number}", { number: index + 1 })}
                   aria-current={index + 1 === validPage ? "page" : undefined}
                   onClick={() => handlePageChange(index + 1)}
                 >
@@ -78,7 +78,7 @@ export function FeaturedProfilesSection({
               ))}
               <button
                 type="button"
-                aria-label="Next page"
+                aria-label={t("Next page")}
                 disabled={validPage >= totalPages}
                 onClick={() => handlePageChange(validPage + 1)}
               >
@@ -88,9 +88,8 @@ export function FeaturedProfilesSection({
           </div>
         )}
         <div className={styles.invitation}>
-          <p>Full profiles are available to registered members.</p>
-          <Link href="/register">
-            Create a profile <ArrowRight size={16} aria-hidden="true" />
+          <p><T>{"Full profiles are available to registered members."}</T></p>
+          <Link href="/register"><T>{"Create a profile "}</T><ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

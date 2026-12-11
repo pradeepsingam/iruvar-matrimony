@@ -1,5 +1,7 @@
 "use client"
 
+import { T } from "@/components/i18n/language-provider";
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Heart, Star, MapPin, Briefcase, UserCheck } from "lucide-react"
@@ -39,10 +41,10 @@ export function MatchCard({ match }: { match: any }) {
         )}
         <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-sm flex items-center gap-1.5 shadow-sm">
           <UserCheck className="w-3 h-3 text-green-600" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-green-700">Verified</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-green-700"><T>{"Verified"}</T></span>
         </div>
         <div className="absolute bottom-3 right-3 bg-[var(--color-primary)]/90 backdrop-blur-sm px-2 py-1 rounded-sm flex items-center gap-1.5 shadow-sm">
-          <span className="text-xs font-bold text-white">{match.match_score}% preference match</span>
+          <span className="text-xs font-bold text-white">{match.match_score}<T>{"% preference match"}</T></span>
         </div>
       </div>
 
@@ -51,7 +53,7 @@ export function MatchCard({ match }: { match: any }) {
         <div className="flex justify-between items-start mb-3">
           <div>
             <h3 className="font-serif font-bold text-lg text-[var(--color-primary)] leading-tight">{match.public_id}</h3>
-            <p className="text-sm font-medium text-[var(--color-primary-text)]">{age} yrs • {match.height_cm} cm</p>
+            <p className="text-sm font-medium text-[var(--color-primary-text)]">{age}<T>{" yrs • "}</T>{match.height_cm}<T>{" cm"}</T></p>
           </div>
           <FavouriteButton targetProfileId={match.profile_id} />
         </div>
@@ -70,12 +72,12 @@ export function MatchCard({ match }: { match: any }) {
         </div>
 
         <div className="bg-green-50 border border-green-100 rounded-sm p-3 mb-4 flex-1">
-          <p className="text-xs font-semibold text-green-800 mb-1">Matches:</p>
+          <p className="text-xs font-semibold text-green-800 mb-1"><T>{"Matches:"}</T></p>
           <p className="text-xs text-green-700 leading-relaxed">{match.matched_criteria?.join(', ') || 'None'}</p>
           
           {match.different_criteria && match.different_criteria.length > 0 && (
             <>
-              <p className="text-xs font-semibold text-[var(--color-muted-text)] mt-2 mb-1">Different:</p>
+              <p className="text-xs font-semibold text-[var(--color-muted-text)] mt-2 mb-1"><T>{"Different:"}</T></p>
               <p className="text-xs text-[var(--color-muted-text)] leading-relaxed">{match.different_criteria.join(', ')}</p>
             </>
           )}
@@ -83,7 +85,7 @@ export function MatchCard({ match }: { match: any }) {
 
         <div className="pt-4 border-t border-[var(--color-border)] grid grid-cols-2 gap-2 mt-auto">
           <Link href={`/member/search/${match.public_id}`} className="block">
-            <Button variant="outline" className="w-full text-xs" size="sm">View Profile</Button>
+            <Button variant="outline" className="w-full text-xs" size="sm"><T>{"View Profile"}</T></Button>
           </Link>
           <InterestButton targetProfileId={match.profile_id} />
         </div>

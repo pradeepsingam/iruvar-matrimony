@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { PublicHeader } from "@/components/public/header"
 import { PublicFooter } from "@/components/public/footer"
 import { getSiteSettings } from "@/lib/settings"
@@ -9,14 +11,12 @@ export default async function ContactPage() {
     <div className="min-h-screen bg-[var(--color-background)]">
       <PublicHeader />
       <main className="pt-36 pb-24 px-6 lg:px-12 max-w-4xl mx-auto space-y-8">
-        <h1 className="text-4xl lg:text-5xl font-serif font-extrabold text-[var(--color-primary)] mb-8">Contact Us</h1>
+        <h1 className="text-4xl lg:text-5xl font-serif font-extrabold text-[var(--color-primary)] mb-8"><T>{"Contact Us"}</T></h1>
         <div className="prose prose-lg text-[var(--color-primary-text)] max-w-none bg-white p-8 border border-[var(--color-border)] rounded-sm">
-          <p>
-            Our dedicated support team is available to assist you with registration, profile verification, and platform inquiries.
-          </p>
+          <p><T>{"Our dedicated support team is available to assist you with registration, profile verification, and platform inquiries."}</T></p>
           <div className="mt-8 space-y-4">
-            <p><strong>Email:</strong> <a href={`mailto:${settings.support_email}`}>{settings.support_email}</a></p>
-            {settings.support_phone && <p><strong>Phone:</strong> {settings.support_phone}</p>}
+            <p><strong><T>{"Email:"}</T></strong> <a href={`mailto:${settings.support_email}`}>{settings.support_email}</a></p>
+            {settings.support_phone && <p><strong><T>{"Phone:"}</T></strong> {settings.support_phone}</p>}
             {settings.whatsapp_number && (
               <p>
                 <strong>WhatsApp:</strong>{" "}
@@ -25,8 +25,8 @@ export default async function ContactPage() {
                 </a>
               </p>
             )}
-            {settings.office_hours && <p><strong>Office Hours:</strong> {settings.office_hours}</p>}
-            {settings.office_address && <p className="whitespace-pre-line"><strong>Address:</strong> {settings.office_address}</p>}
+            {settings.office_hours && <p><strong><T>{"Office Hours:"}</T></strong> {settings.office_hours}</p>}
+            {settings.office_address && <p className="whitespace-pre-line"><strong><T>{"Address:"}</T></strong> {settings.office_address}</p>}
           </div>
         </div>
       </main>

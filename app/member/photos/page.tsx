@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { requireVerifiedMember } from "@/lib/member-auth"
 import { createClient } from "@/lib/supabase/server"
 import { PhotoManager } from "@/components/shared/photo-manager"
@@ -20,8 +22,8 @@ export default async function MemberPhotosPage() {
           <Camera className="w-5 h-5 text-[var(--color-primary)]" />
         </div>
         <div>
-          <h1 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]">My Photos</h1>
-          <p className="text-sm text-[var(--color-muted-text)]">Manage your profile photos</p>
+          <h1 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"My Photos"}</T></h1>
+          <p className="text-sm text-[var(--color-muted-text)]"><T>{"Manage your profile photos"}</T></p>
         </div>
       </div>
 

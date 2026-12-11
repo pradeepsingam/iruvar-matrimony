@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Briefcase, MapPin, ShieldCheck } from "lucide-react";
@@ -11,6 +13,7 @@ export function FeaturedMemberCard({
 }: {
   profile: HomepageMemberProfile;
 }) {
+  const { t } = useTranslation();
   const [imageFailed, setImageFailed] = useState(false);
   const displayName = profile.first_name
     ? `${profile.first_name}${profile.last_name ? ` ${profile.last_name.charAt(0)}.` : ""}`
@@ -21,7 +24,7 @@ export function FeaturedMemberCard({
   const height = totalInches
     ? `${profile.height_cm} cm (${Math.floor(totalInches / 12)}′ ${totalInches % 12}″)`
     : null;
-  const details = [profile.age ? `${profile.age} years` : null, height]
+  const details = [profile.age ? t("{age} years", { age: profile.age }) : null, height]
     .filter(Boolean)
     .join(" · ");
   return (
@@ -37,7 +40,7 @@ export function FeaturedMemberCard({
         ) : (
           <div
             className={styles.monogram}
-            aria-label={`Photo not available for ${displayName}`}
+            aria-label={t("Photo not available for {name}", { name: displayName })}
           >
             {profile.first_name?.charAt(0) || "I"}
           </div>
@@ -46,8 +49,7 @@ export function FeaturedMemberCard({
       <div className={styles.cardBody}>
         <div className={styles.metadata}>
           <span>
-            <ShieldCheck size={13} aria-hidden="true" /> Verified
-          </span>
+            <ShieldCheck size={13} aria-hidden="true" /><T>{" Verified"}</T></span>
           <span>{profile.public_id}</span>
         </div>
         <h3>{displayName}</h3>
@@ -77,8 +79,7 @@ export function FeaturedMemberCard({
         <Link
           href={`/register?redirect=/member/search/${profile.public_id}`}
           className={styles.profileLink}
-        >
-          View profile & connect <ArrowRight size={15} aria-hidden="true" />
+        ><T>{"View profile & connect "}</T><ArrowRight size={15} aria-hidden="true" />
         </Link>
       </div>
     </article>

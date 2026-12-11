@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -14,6 +16,7 @@ import Link from "next/link"
 type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>
 
 export function ForgotPasswordForm() {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -43,13 +46,9 @@ export function ForgotPasswordForm() {
   if (success) {
     return (
       <div className="text-center space-y-4">
-        <h2 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]">Check your email</h2>
-        <p className="text-sm text-[var(--color-muted-text)]">
-          We have sent a password reset link to your email address.
-        </p>
-        <Link href="/login" className="inline-block mt-4 text-sm font-medium text-[var(--color-primary)] hover:underline">
-          Return to sign in
-        </Link>
+        <h2 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Check your email"}</T></h2>
+        <p className="text-sm text-[var(--color-muted-text)]"><T>{"We have sent a password reset link to your email address."}</T></p>
+        <Link href="/login" className="inline-block mt-4 text-sm font-medium text-[var(--color-primary)] hover:underline"><T>{"Return to sign in"}</T></Link>
       </div>
     )
   }
@@ -57,42 +56,36 @@ export function ForgotPasswordForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="text-center">
-        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">
-          Forgot Password
-        </h2>
-        <p className="mt-2 text-sm text-[var(--color-muted-text)]">
-          Enter your email to receive a reset link
-        </p>
+        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Forgot Password"}</T></h2>
+        <p className="mt-2 text-sm text-[var(--color-muted-text)]"><T>{"Enter your email to receive a reset link"}</T></p>
       </div>
 
       {error && (
         <div className="p-3 text-sm text-[var(--color-primary)] bg-red-50 border border-red-200 rounded-md">
-          {error}
+          {t(error)}
         </div>
       )}
 
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="email">Email Address</Label>
+          <Label htmlFor="email"><T>{"Email Address"}</T></Label>
           <Input 
             id="email" 
             type="email" 
             {...register("email")} 
           />
           {errors.email && (
-            <p className="text-xs text-[var(--color-primary)]">{errors.email.message}</p>
+            <p className="text-xs text-[var(--color-primary)]">{t(errors.email.message)}</p>
           )}
         </div>
       </div>
 
       <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? "Sending..." : "Send Reset Link"}
+        {isLoading ? t("Sending...") : t("Send Reset Link")}
       </Button>
 
       <div className="text-center text-sm">
-        <Link href="/login" className="font-medium text-[var(--color-primary)] hover:underline">
-          Return to sign in
-        </Link>
+        <Link href="/login" className="font-medium text-[var(--color-primary)] hover:underline"><T>{"Return to sign in"}</T></Link>
       </div>
     </form>
   )

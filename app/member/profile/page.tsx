@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import Link from "next/link"
 import { getMemberProfile } from "@/lib/member-auth"
 import { loadProfileForEdit } from "@/lib/profile-details"
@@ -42,7 +44,7 @@ export default async function MemberProfilePage() {
             <span className="font-mono">{profile.public_id}</span>
             <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full border ${status.className}`}>
               {profile.verification_status === "verified" ? <BadgeCheck className="w-3.5 h-3.5" /> : <Clock className="w-3.5 h-3.5" />}
-              {status.label}
+              <T>{status.label}</T>
             </span>
           </div>
         </div>
@@ -50,14 +52,13 @@ export default async function MemberProfilePage() {
           href="/member/photos"
           className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-primary)] border border-[var(--color-border)] rounded-md px-3 py-2 hover:bg-[var(--color-background)] self-start sm:self-auto"
         >
-          <Camera className="w-4 h-4" /> Manage photos
-        </Link>
+          <Camera className="w-4 h-4" /><T>{" Manage photos"}</T></Link>
       </div>
 
       {loaded ? (
         <AdminEditProfileForm profileId={profile.id} mode="member" initialData={loaded.initialData} refData={loaded.refData} />
       ) : (
-        <p className="text-sm text-red-600">We couldn&rsquo;t load your profile. Please refresh the page.</p>
+        <p className="text-sm text-red-600"><T>{"We couldn’t load your profile. Please refresh the page."}</T></p>
       )}
     </div>
   )

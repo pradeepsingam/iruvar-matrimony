@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -23,6 +25,7 @@ interface PreferencesFormProps {
 }
 
 export function PreferencesForm({ profileId, mode = "member", initialData, referenceData }: PreferencesFormProps) {
+  const { t } = useTranslation();
   const [isSaving, setIsSaving] = useState(false)
   const [statusMessage, setStatusMessage] = useState<{ type: "success" | "error"; text: string } | null>(null)
 
@@ -117,29 +120,29 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {statusMessage && (
         <div className={`p-4 rounded-md text-sm ${statusMessage.type === "success" ? "bg-green-50 text-green-800 border border-green-200" : "bg-red-50 text-red-800 border border-red-200"}`}>
-          {statusMessage.text}
+          <T>{statusMessage.text}</T>
         </div>
       )}
 
       {/* Age & Height */}
       <div className="p-5 bg-[var(--color-surface)] rounded-md border border-[var(--color-border)] shadow-sm space-y-4">
-        <h3 className="text-base font-semibold text-[var(--color-primary)]">Age & Height Range</h3>
+        <h3 className="text-base font-semibold text-[var(--color-primary)]"><T>{"Age & Height Range"}</T></h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div>
-            <Label className="text-xs">Min Age</Label>
-            <Input type="number" {...register("age_min")} placeholder="e.g. 21" />
+            <Label className="text-xs"><T>{"Min Age"}</T></Label>
+            <Input type="number" {...register("age_min")} placeholder={t("e.g. 21")} />
           </div>
           <div>
-            <Label className="text-xs">Max Age</Label>
-            <Input type="number" {...register("age_max")} placeholder="e.g. 35" />
+            <Label className="text-xs"><T>{"Max Age"}</T></Label>
+            <Input type="number" {...register("age_max")} placeholder={t("e.g. 35")} />
           </div>
           <div>
-            <Label className="text-xs">Min Height (cm)</Label>
-            <Input type="number" {...register("height_min_cm")} placeholder="e.g. 150" />
+            <Label className="text-xs"><T>{"Min Height (cm)"}</T></Label>
+            <Input type="number" {...register("height_min_cm")} placeholder={t("e.g. 150")} />
           </div>
           <div>
-            <Label className="text-xs">Max Height (cm)</Label>
-            <Input type="number" {...register("height_max_cm")} placeholder="e.g. 195" />
+            <Label className="text-xs"><T>{"Max Height (cm)"}</T></Label>
+            <Input type="number" {...register("height_max_cm")} placeholder={t("e.g. 195")} />
           </div>
         </div>
       </div>
@@ -147,9 +150,9 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
       {/* Caste / Community */}
       <div className="p-5 bg-[var(--color-surface)] rounded-md border border-[var(--color-border)] shadow-sm space-y-3">
         <div className="flex justify-between items-center">
-          <Label className="text-base font-semibold text-[var(--color-primary)]">Preferred Caste / Community</Label>
+          <Label className="text-base font-semibold text-[var(--color-primary)]"><T>{"Preferred Caste / Community"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedCommunities.length === 0 ? "Any Caste / Open to all" : `${selectedCommunities.length} selected`}
+            {selectedCommunities.length === 0 ? t("Any Caste / Open to all") : t("{count} selected", { count: selectedCommunities.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -157,9 +160,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
             type="button"
             onClick={() => setAny("community_ids")}
             className={`${chipBase} ${selectedCommunities.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Caste / Open to all
-          </button>
+          ><T>{"Any Caste / Open to all"}</T></button>
           {communities.map((c: any) => {
             const active = selectedCommunities.includes(c.id)
             return (
@@ -170,7 +171,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {c.name}
+                <T>{c.name}</T>
               </button>
             )
           })}
@@ -180,9 +181,9 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
       {/* Religion */}
       <div className="p-5 bg-[var(--color-surface)] rounded-md border border-[var(--color-border)] shadow-sm space-y-3">
         <div className="flex justify-between items-center">
-          <Label className="text-base font-semibold text-[var(--color-primary)]">Preferred Religion</Label>
+          <Label className="text-base font-semibold text-[var(--color-primary)]"><T>{"Preferred Religion"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedReligions.length === 0 ? "Any Religion / Open to all" : `${selectedReligions.length} selected`}
+            {selectedReligions.length === 0 ? t("Any Religion / Open to all") : t("{count} selected", { count: selectedReligions.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -190,9 +191,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
             type="button"
             onClick={() => setAny("religion_ids")}
             className={`${chipBase} ${selectedReligions.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Religion
-          </button>
+          ><T>{"Any Religion"}</T></button>
           {religions.map((r: any) => {
             const active = selectedReligions.includes(r.id)
             return (
@@ -203,7 +202,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {r.name}
+                <T>{r.name}</T>
               </button>
             )
           })}
@@ -213,9 +212,9 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
       {/* Language */}
       <div className="p-5 bg-[var(--color-surface)] rounded-md border border-[var(--color-border)] shadow-sm space-y-3">
         <div className="flex justify-between items-center">
-          <Label className="text-base font-semibold text-[var(--color-primary)]">Preferred Language / Mother Tongue</Label>
+          <Label className="text-base font-semibold text-[var(--color-primary)]"><T>{"Preferred Language / Mother Tongue"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedLanguages.length === 0 ? "Any Language" : `${selectedLanguages.length} selected`}
+            {selectedLanguages.length === 0 ? t("Any Language") : t("{count} selected", { count: selectedLanguages.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -223,9 +222,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
             type="button"
             onClick={() => setAny("mother_tongues")}
             className={`${chipBase} ${selectedLanguages.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Language
-          </button>
+          ><T>{"Any Language"}</T></button>
           {languages.map((l: string) => {
             const active = selectedLanguages.includes(l)
             return (
@@ -236,7 +233,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {l}
+                <T>{l}</T>
               </button>
             )
           })}
@@ -246,9 +243,9 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
       {/* Country Living */}
       <div className="p-5 bg-[var(--color-surface)] rounded-md border border-[var(--color-border)] shadow-sm space-y-3">
         <div className="flex justify-between items-center">
-          <Label className="text-base font-semibold text-[var(--color-primary)]">Country Living / Preferred Countries</Label>
+          <Label className="text-base font-semibold text-[var(--color-primary)]"><T>{"Country Living / Preferred Countries"}</T></Label>
           <span className="text-xs text-[var(--color-muted-text)]">
-            {selectedCountries.length === 0 ? "Any Country" : `${selectedCountries.length} selected`}
+            {selectedCountries.length === 0 ? t("Any Country") : t("{count} selected", { count: selectedCountries.length })}
           </span>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
@@ -256,9 +253,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
             type="button"
             onClick={() => setAny("countries")}
             className={`${chipBase} ${selectedCountries.length === 0 ? chipActive : chipInactive}`}
-          >
-            Any Country
-          </button>
+          ><T>{"Any Country"}</T></button>
           {countries.map((c: any) => {
             const active = selectedCountries.includes(c.name)
             return (
@@ -269,7 +264,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
                 className={`${chipBase} ${active ? chipActive : chipInactive}`}
               >
                 {active && <span>✓</span>}
-                {c.name}
+                <T>{c.name}</T>
               </button>
             )
           })}
@@ -278,7 +273,7 @@ export function PreferencesForm({ profileId, mode = "member", initialData, refer
 
       <div className="flex justify-end pt-4">
         <Button type="submit" disabled={isSaving} className="px-8">
-          {isSaving ? "Saving..." : "Save Preferences"}
+          {isSaving ? t("Saving...") : t("Save Preferences")}
         </Button>
       </div>
     </form>

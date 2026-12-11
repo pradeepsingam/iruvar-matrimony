@@ -1,7 +1,10 @@
+
+import { T } from "@/components/i18n/language-provider";
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { getSiteSettings } from "@/lib/settings"
 import { PublicMobileMenu } from "@/components/public/mobile-menu"
+import { LanguageSwitch } from "@/components/i18n/language-switch"
 
 export async function PublicHeader() {
   const settings = await getSiteSettings()
@@ -22,28 +25,23 @@ export async function PublicHeader() {
         </Link>
         
         {/* NAVIGATION */}
-        <nav className="hidden md:flex items-center gap-8 font-semibold text-[#1A1A1A] text-sm">
-          <Link href="/" className="relative text-[var(--color-primary)]">
-            Home
-            <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[var(--color-primary)] rounded-full"></span>
+        <nav className="public-navigation hidden xl:flex items-center gap-6 font-semibold text-[#1A1A1A] text-sm">
+          <Link href="/" className="relative text-[var(--color-primary)]"><T>{"Home"}</T><span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[var(--color-primary)] rounded-full"></span>
           </Link>
-          <Link href="/about" className="hover:text-[var(--color-primary)] transition-colors">About Us</Link>
-          <Link href="/success-stories" className="hover:text-[var(--color-primary)] transition-colors">Success Stories</Link>
-          <Link href="/privacy" className="hover:text-[var(--color-primary)] transition-colors">Privacy</Link>
-          <Link href="/contact" className="hover:text-[var(--color-primary)] transition-colors">Contact</Link>
+          <Link href="/about" className="hover:text-[var(--color-primary)] transition-colors"><T>{"About Us"}</T></Link>
+          <Link href="/success-stories" className="hover:text-[var(--color-primary)] transition-colors"><T>{"Success Stories"}</T></Link>
+          <Link href="/privacy" className="hover:text-[var(--color-primary)] transition-colors"><T>{"Privacy"}</T></Link>
+          <Link href="/contact" className="hover:text-[var(--color-primary)] transition-colors"><T>{"Contact"}</T></Link>
         </nav>
 
         {/* CTA BUTTONS */}
         <div className="flex items-center gap-3 sm:gap-6">
-          <a href="/login" className="font-bold text-sm text-[#1A1A1A] hover:text-[var(--color-primary)] transition-colors hidden sm:block">
-            Log In
-          </a>
-          <Link href="/register">
-            <Button className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-white rounded-xl px-5 sm:px-8 py-5 shadow-[0_8px_20px_rgb(128,0,32,0.25)] font-bold">
-              Register
-            </Button>
+          <LanguageSwitch />
+          <a href="/login" className="font-bold text-sm text-[#1A1A1A] hover:text-[var(--color-primary)] transition-colors hidden sm:block"><T>{"Log In"}</T></a>
+          <Link href="/register" className="hidden sm:block">
+            <Button className="bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-white rounded-xl px-5 sm:px-8 py-5 shadow-[0_8px_20px_rgb(128,0,32,0.25)] font-bold"><T>{"Register"}</T></Button>
           </Link>
-          <PublicMobileMenu />
+          <PublicMobileMenu className="xl:hidden" />
         </div>
         
       </div>

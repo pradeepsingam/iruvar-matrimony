@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +20,7 @@ export function PublicMobileMenu({
   className = "md:hidden",
   links = LINKS,
 }: { className?: string; links?: { href: string; label: string }[] } = {}) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -36,7 +39,7 @@ export function PublicMobileMenu({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="public-mobile-menu"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={t(open ? "Close menu" : "Open menu")}
         className="p-2 -mr-2 min-w-11 min-h-11 rounded-md text-[#1A1A1A] hover:text-[var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
       >
         {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -68,7 +71,7 @@ export function PublicMobileMenu({
                       : "text-[#1A1A1A] hover:bg-[var(--color-background)]"
                   }`}
                 >
-                  {l.label}
+                  <T>{l.label}</T>
                 </Link>
               );
             })}
@@ -76,9 +79,7 @@ export function PublicMobileMenu({
               <a
                 href="/login"
                 className="block px-4 py-3 rounded-lg text-sm font-bold text-[var(--color-primary)] hover:bg-[var(--color-background)]"
-              >
-                Log In
-              </a>
+              ><T>{"Log In"}</T></a>
             </div>
           </nav>
         </>

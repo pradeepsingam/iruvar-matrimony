@@ -520,6 +520,22 @@
     height: 320px;
   }
 }
+.home:lang(ta) .hero h1 {
+  font-size: clamp(28px, 3.2vw, 48px);
+}
+.home:lang(ta) .navigation {
+  gap: 16px;
+  font-size: 12px;
+}
+@media (max-width: 1399px) {
+  .home:lang(ta) .navigation { display: none; }
+  .home:lang(ta) .headerActions > :last-child { display: block; }
+}
+@media (max-width: 767px) {
+  .headerActions { gap: 8px; }
+  .headerCta { display: none; }
+  .home:lang(ta) .heroActions { flex-wrap: wrap; }
+}
 @media (prefers-reduced-motion: reduce) {
   .home *,
   .home *::before,

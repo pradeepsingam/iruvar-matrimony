@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -15,6 +17,7 @@ import { useRouter } from "next/navigation"
 type RegisterFormValues = z.infer<typeof registerSchema>
 
 export function RegisterForm() {
+  const { t } = useTranslation();
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -47,23 +50,19 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="text-center">
-        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">
-          Create an account
-        </h2>
-        <p className="mt-2 text-sm text-[var(--color-muted-text)]">
-          Join Iruvar to find your match
-        </p>
+        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Create an account"}</T></h2>
+        <p className="mt-2 text-sm text-[var(--color-muted-text)]"><T>{"Join Iruvar to find your match"}</T></p>
       </div>
 
       {error && (
         <div className="p-3 text-sm text-[var(--color-primary)] bg-red-50 border border-red-200 rounded-md">
-          {error}
+          {t(error)}
         </div>
       )}
 
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="email">Email Address</Label>
+          <Label htmlFor="email"><T>{"Email Address"}</T></Label>
           <Input 
             id="email" 
             type="email" 
@@ -71,12 +70,12 @@ export function RegisterForm() {
             {...register("email")} 
           />
           {errors.email && (
-            <p className="text-xs text-[var(--color-primary)]">{errors.email.message}</p>
+            <p className="text-xs text-[var(--color-primary)]">{t(errors.email.message)}</p>
           )}
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password"><T>{"Password"}</T></Label>
           <Input 
             id="password" 
             type="password" 
@@ -84,20 +83,18 @@ export function RegisterForm() {
             {...register("password")} 
           />
           {errors.password && (
-            <p className="text-xs text-[var(--color-primary)]">{errors.password.message}</p>
+            <p className="text-xs text-[var(--color-primary)]">{t(errors.password.message)}</p>
           )}
         </div>
       </div>
 
       <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? "Creating account..." : "Register"}
+        {isLoading ? t("Creating account...") : t("Register")}
       </Button>
 
       <div className="text-center text-sm">
-        <span className="text-[var(--color-muted-text)]">Already have an account? </span>
-        <Link href="/login" className="font-medium text-[var(--color-primary)] hover:underline">
-          Sign in
-        </Link>
+        <span className="text-[var(--color-muted-text)]"><T>{"Already have an account? "}</T></span>
+        <Link href="/login" className="font-medium text-[var(--color-primary)] hover:underline"><T>{"Sign in"}</T></Link>
       </div>
     </form>
   )

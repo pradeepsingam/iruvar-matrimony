@@ -1,5 +1,7 @@
 "use client"
 
+import { T } from "@/components/i18n/language-provider";
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Heart, Star, MapPin, Briefcase, UserCheck } from "lucide-react"
@@ -51,7 +53,7 @@ export function ProfileCard({ profile }: { profile: any }) {
         })()}
         <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-sm flex items-center gap-1.5 shadow-sm">
           <UserCheck className="w-3 h-3 text-green-600" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-green-700">Verified</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-green-700"><T>{"Verified"}</T></span>
         </div>
       </div>
 
@@ -60,7 +62,7 @@ export function ProfileCard({ profile }: { profile: any }) {
         <div className="flex justify-between items-start mb-3">
           <div>
             <h3 className="font-serif font-bold text-lg text-[var(--color-primary)] leading-tight">{profile.public_id}</h3>
-            <p className="text-sm font-medium text-[var(--color-primary-text)]">{age} yrs{profile.height_cm ? ` • ${profile.height_cm} cm` : ""}</p>
+            <p className="text-sm font-medium text-[var(--color-primary-text)]">{age}<T>{" yrs"}</T>{profile.height_cm ? ` • ${profile.height_cm} cm` : ""}</p>
           </div>
           <FavouriteButton targetProfileId={profile.id} />
         </div>
@@ -88,7 +90,7 @@ export function ProfileCard({ profile }: { profile: any }) {
 
         <div className="pt-4 mt-4 border-t border-[var(--color-border)] grid grid-cols-2 gap-2">
           <Link href={`/member/search/${profile.public_id}`} className="block">
-            <Button variant="outline" className="w-full text-xs" size="sm">View Profile</Button>
+            <Button variant="outline" className="w-full text-xs" size="sm"><T>{"View Profile"}</T></Button>
           </Link>
           <InterestButton targetProfileId={profile.id} />
         </div>

@@ -1,3 +1,6 @@
+
+import { LanguageSwitch } from "@/components/i18n/language-switch";
+import { T } from "@/components/i18n/language-provider";
 import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { redirect } from "next/navigation"
@@ -113,11 +116,10 @@ export default async function OnboardingPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
+      <div className="flex justify-end mb-4"><LanguageSwitch /></div>
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-serif font-extrabold text-[var(--color-primary)] tracking-tight">Create Your Profile</h1>
-        <p className="mt-4 text-lg text-[var(--color-primary-text)] font-sans max-w-2xl mx-auto leading-relaxed">
-          Take your time to fill out these details carefully. A complete and honest profile is the first step to finding your life partner with Iruvar.
-        </p>
+        <h1 className="text-4xl font-serif font-extrabold text-[var(--color-primary)] tracking-tight"><T>{"Create Your Profile"}</T></h1>
+        <p className="mt-4 text-lg text-[var(--color-primary-text)] font-sans max-w-2xl mx-auto leading-relaxed"><T>{"Take your time to fill out these details carefully. A complete and honest profile is the first step to finding your life partner with Iruvar."}</T></p>
       </div>
       
       <OnboardingWizard 

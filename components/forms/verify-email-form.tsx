@@ -1,5 +1,7 @@
 "use client"
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -14,6 +16,7 @@ import { useSearchParams } from "next/navigation"
 type VerifyEmailFormValues = z.infer<typeof verifyEmailSchema>
 
 export function VerifyEmailForm() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams()
   const defaultEmail = searchParams.get('email') || ''
 
@@ -76,28 +79,25 @@ export function VerifyEmailForm() {
 
   const maskedEmail = defaultEmail 
     ? defaultEmail.replace(/^(.)(.*)(.@.*)$/, (_, a, b, c) => a + b.replace(/./g, '*') + c)
-    : "your email"
+    : t("your email")
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="text-center">
-        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]">
-          Verify your email
-        </h2>
-        <p className="mt-2 text-sm text-[var(--color-muted-text)]">
-          We've sent a verification code to <span className="font-semibold text-black">{maskedEmail}</span>
+        <h2 className="text-3xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Verify your email"}</T></h2>
+        <p className="mt-2 text-sm text-[var(--color-muted-text)]"><T>{"We've sent a verification code to "}</T><span className="font-semibold text-black">{maskedEmail}</span>
         </p>
       </div>
 
       {error && (
         <div role="alert" className="p-3 text-sm text-[var(--color-primary)] bg-red-50 border border-red-200 rounded-md">
-          {error}
+          {t(error)}
         </div>
       )}
 
       {successMsg && (
         <div role="status" className="p-3 text-sm text-green-800 bg-green-50 border border-green-200 rounded-md">
-          {successMsg}
+          {t(successMsg)}
         </div>
       )}
 
@@ -106,25 +106,25 @@ export function VerifyEmailForm() {
         <input type="hidden" {...register("email")} />
         
         <div className="space-y-2">
-          <Label htmlFor="otp">Verification Code</Label>
+          <Label htmlFor="otp"><T>{"Verification Code"}</T></Label>
           <Input 
             id="otp" 
             type="text" 
             inputMode="numeric"
             autoComplete="one-time-code"
             maxLength={10}
-            placeholder="Enter code"
+            placeholder={t("Enter code")}
             className="text-center text-lg tracking-[0.3em] font-mono"
             {...register("otp")} 
           />
           {errors.otp && (
-            <p className="text-xs text-[var(--color-primary)]">{errors.otp.message}</p>
+            <p className="text-xs text-[var(--color-primary)]">{t(errors.otp.message)}</p>
           )}
         </div>
       </div>
 
       <Button type="submit" className="w-full" disabled={isLoading}>
-        {isLoading ? "Verifying..." : "Verify Code"}
+        {isLoading ? t("Verifying...") : t("Verify Code")}
       </Button>
 
       <div className="text-center">
@@ -135,7 +135,7 @@ export function VerifyEmailForm() {
           onClick={handleResend}
           disabled={cooldown > 0}
         >
-          {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend verification code"}
+          {cooldown > 0 ? t("Resend code in {seconds}s", { seconds: cooldown }) : t("Resend verification code")}
         </Button>
       </div>
     </form>

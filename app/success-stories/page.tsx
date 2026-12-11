@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { PublicHeader } from "@/components/public/header"
 import { PublicFooter } from "@/components/public/footer"
 import { getPublishedSuccessStoriesAction } from "@/actions/admin/success-stories"
@@ -21,15 +23,9 @@ export default async function SuccessStoriesPage() {
         {/* Header Section */}
         <div className="text-center space-y-4 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-[var(--color-primary)] text-xs font-semibold uppercase tracking-wider border border-red-100">
-            <Sparkles className="w-3.5 h-3.5 text-[var(--color-secondary-gold)]" />
-            Celebrations of Love & Heritage
-          </div>
-          <h1 className="text-4xl lg:text-5xl font-serif font-extrabold text-[var(--color-primary)]">
-            Iruvar Success Stories
-          </h1>
-          <p className="text-base lg:text-lg text-[var(--color-muted-text)] leading-relaxed">
-            Every union begins with a trusted conversation. Read the authentic journeys of couples who found mutual respect, family blessings, and lifelong companionship with us.
-          </p>
+            <Sparkles className="w-3.5 h-3.5 text-[var(--color-secondary-gold)]" /><T>{"Celebrations of Love & Heritage"}</T></div>
+          <h1 className="text-4xl lg:text-5xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Iruvar Success Stories"}</T></h1>
+          <p className="text-base lg:text-lg text-[var(--color-muted-text)] leading-relaxed"><T>{"Every union begins with a trusted conversation. Read the authentic journeys of couples who found mutual respect, family blessings, and lifelong companionship with us."}</T></p>
         </div>
 
         {/* Stories Grid */}
@@ -42,12 +38,8 @@ export default async function SuccessStoriesPage() {
         ) : (
           <div className="bg-[var(--color-surface)] p-12 border border-[var(--color-border)] rounded-2xl text-center space-y-4 max-w-md mx-auto">
             <Heart className="w-12 h-12 text-[var(--color-secondary-gold)] mx-auto opacity-70" />
-            <h3 className="text-xl font-serif font-bold text-[var(--color-primary-text)]">
-              Stories in the Making
-            </h3>
-            <p className="text-sm text-[var(--color-muted-text)]">
-              New couples are connecting daily on Iruvar. Check back soon as our newest celebrations of union are published.
-            </p>
+            <h3 className="text-xl font-serif font-bold text-[var(--color-primary-text)]"><T>{"Stories in the Making"}</T></h3>
+            <p className="text-sm text-[var(--color-muted-text)]"><T>{"New couples are connecting daily on Iruvar. Check back soon as our newest celebrations of union are published."}</T></p>
           </div>
         )}
 
@@ -57,20 +49,14 @@ export default async function SuccessStoriesPage() {
             <Sparkles className="w-6 h-6 text-[var(--color-secondary-gold)]" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-[var(--color-primary)]">
-              Are you ready to write your own story?
-            </h2>
-            <p className="text-sm md:text-base text-[var(--color-muted-text)] max-w-lg mx-auto">
-              Join thousands of verified members who value cultural roots, genuine compatibility, and family trust.
-            </p>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-[var(--color-primary)]"><T>{"Are you ready to write your own story?"}</T></h2>
+            <p className="text-sm md:text-base text-[var(--color-muted-text)] max-w-lg mx-auto"><T>{"Join thousands of verified members who value cultural roots, genuine compatibility, and family trust."}</T></p>
           </div>
           <div>
             <Link
               href="/register"
               className="inline-flex items-center justify-center h-11 px-8 rounded-full bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-dark)] text-sm font-semibold shadow-sm transition-colors"
-            >
-              Start Your Journey Today &rarr;
-            </Link>
+            ><T>{"Start Your Journey Today →"}</T></Link>
           </div>
         </div>
       </main>

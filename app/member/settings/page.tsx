@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { getMemberProfile } from "@/lib/member-auth"
 import { ChangePasswordForm } from "@/components/forms/change-password-form"
 import { createClient } from "@/lib/supabase/server"
@@ -16,8 +18,8 @@ export default async function MemberSettingsPage() {
           <Settings className="w-5 h-5 text-[var(--color-primary)]" />
         </div>
         <div>
-          <h1 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]">Account Settings</h1>
-          <p className="text-sm text-[var(--color-muted-text)]">Signed in as {user.email}</p>
+          <h1 className="text-2xl font-serif font-extrabold text-[var(--color-primary)]"><T>{"Account Settings"}</T></h1>
+          <p className="text-sm text-[var(--color-muted-text)]"><T>{"Signed in as "}</T>{user.email}</p>
         </div>
       </div>
 

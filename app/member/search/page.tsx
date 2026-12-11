@@ -1,3 +1,5 @@
+
+import { T } from "@/components/i18n/language-provider";
 import { requireVerifiedMember } from "@/lib/member-auth"
 import { createClient } from "@/lib/supabase/server"
 import { ProfileCard } from "@/components/member/profile-card"
@@ -67,66 +69,64 @@ export default async function SearchDirectoryPage({ searchParams: searchParamsPr
       {/* Search Sidebar */}
       <aside className="w-full md:w-64 shrink-0 space-y-6">
         <form method="GET" className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-md p-5 space-y-4 sticky top-24">
-          <h2 className="font-serif font-bold text-lg text-[var(--color-primary-text)] border-b border-[var(--color-border)] pb-2">Filters</h2>
+          <h2 className="font-serif font-bold text-lg text-[var(--color-primary-text)] border-b border-[var(--color-border)] pb-2"><T>{"Filters"}</T></h2>
           
           <div>
-            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1">Public ID</label>
+            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1"><T>{"Public ID"}</T></label>
             <Input name="public_id" placeholder="TB..." defaultValue={searchParams.public_id} />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1">Looking for</label>
+            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1"><T>{"Looking for"}</T></label>
             <Select name="gender" defaultValue={lookingFor}>
-              <option value="Female">Bride (Female)</option>
-              <option value="Male">Groom (Male)</option>
-              <option value="Any">Any</option>
+              <option value="Female"><T>{"Bride (Female)"}</T></option>
+              <option value="Male"><T>{"Groom (Male)"}</T></option>
+              <option value="Any"><T>{"Any"}</T></option>
             </Select>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1">Marital Status</label>
+            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1"><T>{"Marital Status"}</T></label>
             <Select name="marital_status" defaultValue={searchParams.marital_status || ""}>
-              <option value="">Any</option>
-              <option value="Never Married">Never Married</option>
-              <option value="Divorced">Divorced</option>
-              <option value="Widowed">Widowed</option>
+              <option value=""><T>{"Any"}</T></option>
+              <option value="Never Married"><T>{"Never Married"}</T></option>
+              <option value="Divorced"><T>{"Divorced"}</T></option>
+              <option value="Widowed"><T>{"Widowed"}</T></option>
             </Select>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1">Country</label>
+            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1"><T>{"Country"}</T></label>
             <Select name="country" defaultValue={searchParams.country || ""}>
-              <option value="">Any</option>
-              {countries?.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
+              <option value=""><T>{"Any"}</T></option>
+              {countries?.map(c => <option key={c.id} value={c.name}><T>{c.name}</T></option>)}
             </Select>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1">Religion</label>
+            <label className="text-xs font-semibold text-[var(--color-muted-text)] block mb-1"><T>{"Religion"}</T></label>
             <Select name="religion" defaultValue={searchParams.religion || ""}>
-              <option value="">Any</option>
-              {religions?.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+              <option value=""><T>{"Any"}</T></option>
+              {religions?.map(r => <option key={r.id} value={r.id}><T>{r.name}</T></option>)}
             </Select>
           </div>
 
-          <Button type="submit" className="w-full gap-2 mt-4"><Search className="w-4 h-4" /> Apply Filters</Button>
+          <Button type="submit" className="w-full gap-2 mt-4"><Search className="w-4 h-4" /><T>{" Apply Filters"}</T></Button>
         </form>
       </aside>
 
       {/* Results Grid */}
       <main className="flex-1 space-y-6">
         <div className="flex justify-between items-center pb-4 border-b border-[var(--color-border)]">
-          <h1 className="text-2xl font-serif font-bold text-[var(--color-primary)]">Member Directory</h1>
-          <p className="text-sm text-[var(--color-muted-text)]">{count || 0} profiles found</p>
+          <h1 className="text-2xl font-serif font-bold text-[var(--color-primary)]"><T>{"Member Directory"}</T></h1>
+          <p className="text-sm text-[var(--color-muted-text)]">{count || 0}<T>{" profiles found"}</T></p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {results && results.length > 0 ? results.map(profile => (
             <ProfileCard key={profile.id} profile={profile} />
           )) : (
-            <div className="col-span-full py-16 text-center text-[var(--color-muted-text)]">
-              No verified profiles found matching your search criteria.
-            </div>
+            <div className="col-span-full py-16 text-center text-[var(--color-muted-text)]"><T>{"No verified profiles found matching your search criteria."}</T></div>
           )}
         </div>
 
@@ -134,10 +134,10 @@ export default async function SearchDirectoryPage({ searchParams: searchParamsPr
         {count && count > pageSize && (
           <div className="flex justify-center pt-8 gap-2">
             {page > 1 && (
-              <a href={pageHref(page - 1)}><Button variant="outline">Previous</Button></a>
+              <a href={pageHref(page - 1)}><Button variant="outline"><T>{"Previous"}</T></Button></a>
             )}
             {page * pageSize < count && (
-              <a href={pageHref(page + 1)}><Button variant="outline">Next</Button></a>
+              <a href={pageHref(page + 1)}><Button variant="outline"><T>{"Next"}</T></Button></a>
             )}
           </div>
         )}

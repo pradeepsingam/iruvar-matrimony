@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useTranslation } from "@/components/i18n/language-provider";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -28,6 +30,7 @@ export function HeroAuthForm({
   disabled = false,
   registrationsOpen = true,
 }: HeroAuthFormProps = {}) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<"register" | "login">(defaultTab);
 
@@ -125,7 +128,7 @@ export function HeroAuthForm({
 
   return (
     <div className={styles.panel}>
-      <div className={styles.switcher} aria-label="Account access">
+      <div className={styles.switcher} aria-label={t("Account access")}>
         <button
           type="button"
           aria-pressed={activeTab === "register"}
@@ -134,9 +137,7 @@ export function HeroAuthForm({
             setActiveTab("register");
             setError(null);
           }}
-        >
-          Create a profile
-        </button>
+        ><T>{"Create a profile"}</T></button>
         <button
           type="button"
           aria-pressed={activeTab === "login"}
@@ -145,14 +146,12 @@ export function HeroAuthForm({
             setActiveTab("login");
             setError(null);
           }}
-        >
-          Member login
-        </button>
+        ><T>{"Member login"}</T></button>
       </div>
       {error && (
         <div role="alert" className={styles.error}>
           <AlertCircle size={17} aria-hidden="true" />
-          <p>{error}</p>
+          <p>{t(error)}</p>
         </div>
       )}
       <form
@@ -161,12 +160,12 @@ export function HeroAuthForm({
       >
         <div className={styles.formHeading}>
           <h3>
-            {activeTab === "register" ? "Create your account" : "Sign in"}
+            {activeTab === "register" ? t("Create your account") : t("Sign in")}
           </h3>
           <p>
             {activeTab === "register"
-              ? "Registration is free."
-              : "Use your registered email address."}
+              ? t("Registration is free.")
+              : t("Use your registered email address.")}
           </p>
         </div>
         <fieldset
@@ -179,31 +178,29 @@ export function HeroAuthForm({
         >
           <legend className="sr-only">
             {activeTab === "register"
-              ? "Registration details"
-              : "Login details"}
+              ? t("Registration details")
+              : t("Login details")}
           </legend>
           {activeTab === "register" && (
             <div className={styles.profileRow}>
               <div className={styles.field}>
-                <label htmlFor={`${idPrefix}-profile-for`}>
-                  This profile is for
-                </label>
+                <label htmlFor={`${idPrefix}-profile-for`}><T>{"This profile is for"}</T></label>
                 <select
                   id={`${idPrefix}-profile-for`}
                   name="profile_created_for"
                   value={profileFor}
                   onChange={(e) => handleProfileForChange(e.target.value)}
                 >
-                  <option value="Self">Myself</option>
-                  <option value="Son">My son</option>
-                  <option value="Daughter">My daughter</option>
-                  <option value="Brother">My brother</option>
-                  <option value="Sister">My sister</option>
-                  <option value="Relative">Relative / friend</option>
+                  <option value="Self"><T>{"Myself"}</T></option>
+                  <option value="Son"><T>{"My son"}</T></option>
+                  <option value="Daughter"><T>{"My daughter"}</T></option>
+                  <option value="Brother"><T>{"My brother"}</T></option>
+                  <option value="Sister"><T>{"My sister"}</T></option>
+                  <option value="Relative"><T>{"Relative / friend"}</T></option>
                 </select>
               </div>
               <fieldset className={styles.gender}>
-                <legend>Gender</legend>
+                <legend><T>{"Gender"}</T></legend>
                 <div>
                   {["Male", "Female"].map((option) => (
                     <button
@@ -212,7 +209,7 @@ export function HeroAuthForm({
                       aria-pressed={gender === option}
                       onClick={() => setGender(option)}
                     >
-                      {option}
+                      {t(option)}
                     </button>
                   ))}
                 </div>
@@ -220,9 +217,7 @@ export function HeroAuthForm({
             </div>
           )}
           <div className={styles.field}>
-            <label htmlFor={`${idPrefix}-${activeTab}-email`}>
-              Email address
-            </label>
+            <label htmlFor={`${idPrefix}-${activeTab}-email`}><T>{"Email address"}</T></label>
             <div className={styles.inputWrap}>
               <Mail size={17} aria-hidden="true" />
               <input
@@ -244,10 +239,10 @@ export function HeroAuthForm({
           <div className={styles.field}>
             <div className={styles.passwordLabel}>
               <label htmlFor={`${idPrefix}-${activeTab}-password`}>
-                {activeTab === "register" ? "Create a password" : "Password"}
+                {activeTab === "register" ? t("Create a password") : t("Password")}
               </label>
               {activeTab === "login" && (
-                <Link href="/forgot-password">Forgot password?</Link>
+                <Link href="/forgot-password"><T>{"Forgot password?"}</T></Link>
               )}
             </div>
             <div className={styles.inputWrap}>
@@ -277,14 +272,14 @@ export function HeroAuthForm({
                 }
                 placeholder={
                   activeTab === "register"
-                    ? "At least 8 characters"
-                    : "Your password"
+                    ? t("At least 8 characters")
+                    : t("Your password")
                 }
                 className={styles.passwordInput}
               />
               <button
                 type="button"
-                aria-label={`${(activeTab === "register" ? showRegPassword : showLoginPassword) ? "Hide" : "Show"} password`}
+                aria-label={t((activeTab === "register" ? showRegPassword : showLoginPassword) ? "Hide password" : "Show password")}
                 aria-pressed={
                   activeTab === "register" ? showRegPassword : showLoginPassword
                 }
@@ -314,12 +309,12 @@ export function HeroAuthForm({
                   aria-hidden="true"
                 />
                 {activeTab === "register"
-                  ? "Creating your account…"
-                  : "Signing in…"}
+                  ? t("Creating your account…")
+                  : t("Signing in…")}
               </>
             ) : (
               <>
-                {activeTab === "register" ? "Create account" : "Sign in"}
+                {activeTab === "register" ? t("Create account") : t("Sign in")}
                 <ArrowRight size={17} aria-hidden="true" />
               </>
             )}
