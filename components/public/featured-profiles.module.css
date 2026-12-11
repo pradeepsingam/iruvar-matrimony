@@ -16,13 +16,13 @@
 }
 .label {
   color: #9a4e29;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
   margin-bottom: 20px;
 }
 .heading h2 {
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: clamp(32px, 3.5vw, 46px);
+  font-size: clamp(38px, 3.8vw, 52px);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.04em;
@@ -31,7 +31,7 @@
 }
 .heading > p {
   max-width: 280px;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.8;
   color: #71645d;
 }
@@ -80,11 +80,12 @@
 }
 .metadata {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 6px 10px;
   color: #71645d;
-  font-size: 10px;
+  font-size: 13px;
 }
 .metadata span:first-child {
   display: flex;
@@ -94,14 +95,14 @@
 }
 .card h3 {
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 27px;
+  font-size: 30px;
   font-weight: 500;
   margin: 16px 0 4px;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .details {
-  font-size: 11px;
+  font-size: 14px;
   color: #71645d;
 }
 .profileDetails {
@@ -110,7 +111,7 @@
   gap: 10px;
   margin: 20px 0;
   color: #71645d;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
   flex: 1;
 }
@@ -138,7 +139,7 @@
   gap: 12px;
   border-top: 1px solid #e2d9cc;
   padding-top: 12px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 700;
 }
 .profileLink:hover {
@@ -154,7 +155,7 @@
   gap: 24px;
 }
 .pagination p {
-  font-size: 12px;
+  font-size: 15px;
   color: #71645d;
 }
 .pagination nav {
@@ -169,7 +170,7 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 3px;
-  font-size: 12px;
+  font-size: 15px;
   cursor: pointer;
   transition: background-color 150ms ease-out;
 }
@@ -191,7 +192,7 @@
   justify-content: space-between;
   gap: 24px;
   margin-top: 32px;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.8;
 }
 .invitation p {
@@ -229,7 +230,7 @@
     padding: 20px 2px 0;
   }
   .card h3 {
-    font-size: 21px;
+    font-size: 26px;
   }
   .metadata {
     flex-wrap: wrap;

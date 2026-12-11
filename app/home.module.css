@@ -8,6 +8,7 @@
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-lato), Arial, sans-serif;
+  font-size: 18px;
 }
 
 .home ::selection {
@@ -48,7 +49,7 @@
   padding: 12px 24px;
   background: #f0e7db;
   text-align: center;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .headerInner {
@@ -77,7 +78,7 @@
   display: flex;
   align-items: center;
   gap: 28px;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .navigation a, .login {
@@ -95,10 +96,21 @@
   align-items: center;
   gap: 24px;
   flex-shrink: 0;
-  font-size: 14px;
+  font-size: 17px;
+}
+
+.headerActions > button[lang] {
+  font-size: 16px;
+}
+
+.headerActions nav a {
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .headerCta, .primaryButton {
+  max-width: 100%;
+  line-height: 1.45;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -109,7 +121,7 @@
   border-radius: 6px;
   background: var(--ink);
   color: #fffaf2;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
 }
 
@@ -177,7 +189,7 @@
   gap: 12px;
   margin-bottom: 28px;
   color: var(--orange);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .heroLocation > span {
@@ -190,7 +202,7 @@
   max-width: 660px;
   margin: 0 0 28px;
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: clamp(48px, 5.2vw, 76px);
+  font-size: clamp(54px, 5.8vw, 84px);
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.05em;
@@ -198,7 +210,7 @@
 
 .heroDescription {
   max-width: 415px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.85;
   color: var(--muted);
 }
@@ -216,7 +228,7 @@
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  font-size: 14px;
+  font-size: 17px;
   border-bottom: 1px solid #b8a094;
 }
 
@@ -242,7 +254,7 @@
 .lampLeft, .lampRight {
   position: absolute;
   z-index: 2;
-  bottom: 70px;
+  bottom: 86px;
   width: 66px;
   height: 121px;
 }
@@ -286,7 +298,7 @@
 .portrait::before {
   content: "";
   position: absolute;
-  inset: 0 0 55px;
+  inset: 0 0 72px;
   border: 1px solid #c89a76;
   border-radius: 300px 300px 12px 12px;
   pointer-events: none;
@@ -310,20 +322,20 @@
 }
 
 .photoCaption {
-  min-height: 56px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 16px 2px 0;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 
 .photoCaption > span {
   color: var(--ink);
   font-family: "Tamil Sangam MN", "Nirmala UI", sans-serif;
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .liveCounts {
@@ -332,12 +344,12 @@
   gap: 12px 24px;
   margin-top: 36px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 
 .liveCounts p {
-  max-width: 190px;
+  max-width: 230px;
   padding-left: 12px;
   border-left: 1px solid #c89a76;
   line-height: 1.6;
@@ -363,7 +375,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -381,7 +393,7 @@
 
 .section h2 {
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: clamp(34px, 3.5vw, 48px);
+  font-size: clamp(38px, 3.8vw, 52px);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.18;
@@ -432,19 +444,19 @@
 
 .registrationCopy h2 {
   max-width: 360px;
-  font-size: clamp(38px, 4vw, 54px);
+  font-size: clamp(42px, 4.3vw, 58px);
 }
 
 .registrationCopy > p {
   max-width: 360px;
   margin-top: 24px;
   color: #e1c9c5;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.85;
 }
 
 .registrationCopy .registrationHelp {
-  font-size: 13px;
+  font-size: 16px;
   margin-top: 32px;
 }
 
@@ -460,7 +472,7 @@
 
 .setupNotice {
   margin-bottom: 16px;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.6;
   color: #f4d7b3;
 }
@@ -469,7 +481,7 @@
   max-width: 420px;
   margin-top: 16px;
   color: #e1c9c5;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.85;
 }
 
@@ -502,7 +514,7 @@
 .stepNumber {
   color: var(--orange);
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 44px;
+  font-size: 48px;
   line-height: 1;
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -510,7 +522,7 @@
 
 .steps h3 {
   margin-bottom: 12px;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.5;
   font-weight: 700;
 }
@@ -518,7 +530,7 @@
 .steps p {
   max-width: 320px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.85;
 }
 
@@ -553,7 +565,7 @@
   padding: 22px 0;
   list-style: none;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.6;
 }
 
@@ -575,7 +587,7 @@
   max-width: 65ch;
   margin: -4px 32px 24px 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.85;
 }
 
@@ -613,7 +625,7 @@
 
 .footerLinks h2 {
   margin-bottom: 12px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -622,7 +634,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .footerLinks a:hover {
@@ -639,7 +651,7 @@
   gap: 24px;
   border-top: 1px solid #d5caba;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .footerBottom a {
@@ -652,26 +664,26 @@
 }
 
 .home:lang(ta) .hero h1 {
-  font-size: clamp(32px, 3.3vw, 48px);
+  font-size: clamp(36px, 3.7vw, 54px);
   line-height: 1.5;
   letter-spacing: normal;
 }
 
 .home:lang(ta) .navigation {
-  font-size: 12px;
+  font-size: 15px;
   gap: 16px;
 }
 
 .home:lang(ta) .photoCaption {
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .home:lang(ta) .registrationCopy h2 {
-  font-size: 36px;
+  font-size: 40px;
 }
 
 .home:lang(ta) .reassurance li {
-  font-size: 12px;
+  font-size: 15px;
 }
 
 @media (max-width: 1399px) {
@@ -690,7 +702,7 @@
   }
   .navigation {
     gap: 20px;
-    font-size: 13px;
+    font-size: 16px;
   }
   .headerActions {
     gap: 16px;
@@ -721,7 +733,7 @@
     padding-inline: 32px;
   }
   .hero h1 {
-    font-size: 54px;
+    font-size: 60px;
   }
   .photoFrame {
     height: 430px;
@@ -782,15 +794,15 @@
   }
   .heroLocation {
     margin-bottom: 24px;
-    font-size: 12px;
+    font-size: 15px;
   }
   .hero h1 {
-    font-size: clamp(43px, 9.7vw, 64px);
+    font-size: clamp(46px, 10vw, 68px);
     margin-bottom: 24px;
   }
   .heroDescription {
     max-width: 480px;
-    font-size: 15px;
+    font-size: 18px;
     line-height: 1.85;
   }
   .heroActions {
@@ -803,10 +815,10 @@
   .liveCounts {
     margin-top: 28px;
     gap: 12px 20px;
-    font-size: 11px;
+    font-size: 14px;
   }
   .liveCounts p {
-    max-width: 145px;
+    max-width: 170px;
   }
   .portrait {
     margin-top: 24px;
@@ -825,9 +837,9 @@
   }
   .photoCaption {
     align-items: center;
-    min-height: 56px;
+    min-height: 72px;
     gap: 12px;
-    font-size: 11px;
+    font-size: 14px;
   }
   .heroKolam {
     width: 180px;
@@ -837,7 +849,7 @@
     opacity: 0.11;
   }
   .portraitToranam { top: -38px; height: 86px; }
-  .lampLeft, .lampRight { width: 48px; height: 88px; bottom: 70px; }
+  .lampLeft, .lampRight { width: 48px; height: 88px; bottom: 86px; }
   .lampLeft { left: -8px; }
   .lampRight { right: -8px; }
   .portraitFooter { gap: 8px; }
@@ -849,7 +861,7 @@
     gap: 20px;
   }
   .reassurance li {
-    font-size: 13px;
+    font-size: 16px;
     gap: 16px;
   }
   .section {
@@ -866,13 +878,13 @@
     padding-inline: 4px;
   }
   .registrationCopy h2 {
-    font-size: 38px;
+    font-size: 44px;
     max-width: 440px;
   }
   .registrationCopy > p {
     max-width: 480px;
     margin-top: 16px;
-    font-size: 14px;
+    font-size: 17px;
   }
   .registrationCopy .registrationHelp {
     margin-top: 16px;
@@ -892,7 +904,7 @@
     padding-top: 24px;
   }
   .stepNumber {
-    font-size: 36px;
+    font-size: 40px;
   }
   .steps p {
     max-width: 440px;
@@ -902,7 +914,7 @@
     gap: 32px;
   }
   .questions summary {
-    font-size: 14px;
+    font-size: 17px;
     min-height: 72px;
   }
   .footer {
@@ -926,10 +938,10 @@
     padding-top: 16px;
   }
   .home:lang(ta) .hero h1 {
-    font-size: clamp(29px, 6.8vw, 38px);
+    font-size: clamp(32px, 7.4vw, 42px);
   }
   .home:lang(ta) .registrationCopy h2 {
-    font-size: 29px;
+    font-size: 32px;
   }
 }
 
@@ -944,17 +956,17 @@
     padding-inline: 20px;
   }
   .hero h1 {
-    font-size: 40px;
+    font-size: 44px;
   }
   .heroActions {
     gap: 12px;
   }
   .primaryButton {
     gap: 14px;
-    font-size: 13px;
+    font-size: 16px;
   }
   .textLink {
-    font-size: 13px;
+    font-size: 16px;
   }
   .photoFrame {
     height: 360px;
