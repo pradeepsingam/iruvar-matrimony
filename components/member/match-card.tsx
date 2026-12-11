@@ -4,9 +4,10 @@ import { T } from "@/components/i18n/language-provider";
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Heart, Star, MapPin, Briefcase, UserCheck } from "lucide-react"
+import { MapPin, Briefcase } from "lucide-react"
 import { InterestButton } from "@/components/member/interest-button"
 import { FavouriteButton } from "@/components/member/favourite-button"
+import { VerifiedBadge } from "@/components/member/verified-badge"
 import { mediaUrl } from "@/lib/media-url"
 
 export function MatchCard({ match }: { match: any }) {
@@ -39,10 +40,7 @@ export function MatchCard({ match }: { match: any }) {
             className="w-full h-full object-cover object-top"
           />
         )}
-        <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-sm flex items-center gap-1.5 shadow-sm">
-          <UserCheck className="w-3 h-3 text-green-600" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-green-700"><T>{"Verified"}</T></span>
-        </div>
+        <VerifiedBadge publicId={match.public_id} />
         <div className="absolute bottom-3 right-3 bg-[var(--color-primary)]/90 backdrop-blur-sm px-2 py-1 rounded-sm flex items-center gap-1.5 shadow-sm">
           <span className="text-xs font-bold text-white">{match.match_score}<T>{"% preference match"}</T></span>
         </div>

@@ -39,7 +39,7 @@ export function PhotoManager({ profileId, photos: initialPhotos, gender, isAdmin
 
   const handleDelete = async (photo: Photo) => {
     setPhotoLoading(photo.id, true)
-    const res = await deleteProfilePhotoAction(photo.id, photo.object_key, isAdmin)
+    const res = await deleteProfilePhotoAction(photo.id, isAdmin)
     setPhotoLoading(photo.id, false)
     if (res.error) {
       alert("Error: " + res.error)

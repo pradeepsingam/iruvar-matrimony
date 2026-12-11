@@ -57,3 +57,8 @@ html:lang(ta) h4 {
 html:lang(ta) h1,
 html:lang(ta) h2,
 html:lang(ta) h3 { line-height: 1.5; letter-spacing: normal; }
+
+img[src$="?demo-portrait=1"] {
+  filter: blur(12px);
+  clip-path: inset(0);
+}

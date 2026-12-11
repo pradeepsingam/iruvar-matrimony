@@ -622,5 +622,7 @@
   "Premium active": "பிரீமியம் செயல்பாட்டில் உள்ளது",
   "Free membership": "இலவச உறுப்பினர்",
   "Pay by card or with Apple Pay when available in Stripe Checkout.": "Stripe Checkout இல் அட்டையினால் அல்லது வசதி உள்ளபோது Apple Pay மூலம் செலுத்துங்கள்.",
-  "Select a plan to request its payment details on WhatsApp.": "WhatsApp இல் கட்டண விவரங்களைப் பெறத் திட்டத்தைத் தேர்ந்தெடுங்கள்."
+  "Select a plan to request its payment details on WhatsApp.": "WhatsApp இல் கட்டண விவரங்களைப் பெறத் திட்டத்தைத் தேர்ந்தெடுங்கள்.",
+  "Demo profile": "மாதிரிச் சுயவிவரம்",
+  "Demo profile, not a real member": "மாதிரிச் சுயவிவரம்; உண்மையான உறுப்பினர் அல்ல"
 }

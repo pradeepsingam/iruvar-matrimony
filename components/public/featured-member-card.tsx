@@ -4,7 +4,8 @@ import { T, useTranslation } from "@/components/i18n/language-provider";
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Briefcase, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, Briefcase, Info, MapPin, ShieldCheck } from "lucide-react";
+import { isDemoProfile } from "@/lib/demo-profiles";
 import type { HomepageMemberProfile } from "@/actions/homepage-profiles";
 import styles from "./featured-profiles.module.css";
 
@@ -15,8 +16,9 @@ export function FeaturedMemberCard({
 }) {
   const { t } = useTranslation();
   const [imageFailed, setImageFailed] = useState(false);
+  const demo = isDemoProfile(profile.public_id);
   const displayName = profile.first_name
-    ? `${profile.first_name}${profile.last_name ? ` ${profile.last_name.charAt(0)}.` : ""}`
+    ? `${profile.first_name}${profile.last_name && !demo ? ` ${profile.last_name.charAt(0)}.` : ""}`
     : profile.public_id;
   const totalInches = profile.height_cm
     ? Math.round(profile.height_cm / 2.54)
@@ -49,7 +51,16 @@ export function FeaturedMemberCard({
       <div className={styles.cardBody}>
         <div className={styles.metadata}>
           <span>
-            <ShieldCheck size={13} aria-hidden="true" /><T>{" Verified"}</T></span>
+            {demo ? (
+              <>
+                <Info size={13} aria-hidden="true" /><T>{" Demo profile"}</T>
+              </>
+            ) : (
+              <>
+                <ShieldCheck size={13} aria-hidden="true" /><T>{" Verified"}</T>
+              </>
+            )}
+          </span>
           <span>{profile.public_id}</span>
         </div>
         <h3>{displayName}</h3>
