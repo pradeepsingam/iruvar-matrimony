@@ -14,22 +14,24 @@ export default async function OnboardingPage() {
     redirect("/login")
   }
 
-  // Fetch draft profile
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("owner_user_id", user.id)
-    .single()
+  const { data: adminData } = await supabase.from("admin_users").select("role").eq("id", user.id).maybeSingle()
+  if (adminData && adminData.role !== "member") redirect("/admin/dashboard")
 
-  if (!profile) {
-    // Edge case if OTP verification failed to create draft
-    redirect("/login")
+  if (!user.email_confirmed_at && user.email) {
+    redirect("/verify-email?" + new URLSearchParams({ email: user.email }))
   }
 
-  // Check if they are an admin first
-  const { data: adminData } = await supabase.from('admin_users').select('role').eq('id', user.id).single()
-  if (adminData && adminData.role !== 'member') {
-    redirect("/admin/dashboard")
+  const { data: profile } = await supabase
+    .from("profiles").select("*").eq("owner_user_id", user.id).maybeSingle()
+
+  if (!profile) {
+    return (
+      <main className="mx-auto max-w-lg space-y-4 px-6 py-16">
+        <h1 className="text-2xl font-semibold text-primary">We couldn’t load your profile</h1>
+        <p>Refresh this page to try again. If it still won’t load, contact Iruvar support.</p>
+        <a className="font-medium text-primary underline" href="/contact">Contact support</a>
+      </main>
+    )
   }
 
   if (profile.registration_status === "completed") {

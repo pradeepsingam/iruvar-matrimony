@@ -3,7 +3,6 @@
 import { T, useTranslation } from "@/components/i18n/language-provider";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Mail,
@@ -31,7 +30,6 @@ export function HeroAuthForm({
   registrationsOpen = true,
 }: HeroAuthFormProps = {}) {
   const { t } = useTranslation();
-  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"register" | "login">(defaultTab);
 
   // Register state
@@ -87,7 +85,7 @@ export function HeroAuthForm({
       } else {
         const url = new URL("/verify-email", window.location.origin);
         url.searchParams.set("email", regEmail.trim());
-        router.push(url.toString());
+        window.location.assign(url.toString());
       }
     } catch (err: any) {
       setError(

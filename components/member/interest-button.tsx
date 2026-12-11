@@ -3,6 +3,7 @@
 import { T, useTranslation } from "@/components/i18n/language-provider";
 
 import { useState } from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Heart } from "lucide-react"
 import { expressInterest } from "@/actions/member/interests"
@@ -11,6 +12,7 @@ export function InterestButton({ targetProfileId, initialSent = false }: { targe
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(initialSent)
+  const [upgradeRequired, setUpgradeRequired] = useState(false)
 
   const handleInterest = async () => {
     if (sent) return
@@ -18,10 +20,15 @@ export function InterestButton({ targetProfileId, initialSent = false }: { targe
     const res = await expressInterest(targetProfileId)
     setLoading(false)
     if (res.error) {
-      alert(res.error)
+      if (res.upgradeRequired) setUpgradeRequired(true)
+      else alert(res.error)
     } else {
       setSent(true)
     }
+  }
+
+  if (upgradeRequired) {
+    return <Link href="/member/billing" className="text-sm font-semibold text-primary underline"><T>{"Upgrade to send interests"}</T></Link>
   }
 
   if (sent) {

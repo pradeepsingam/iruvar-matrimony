@@ -4,10 +4,20 @@ import { requireVerifiedMember } from "@/lib/member-auth"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { revalidatePath } from "next/cache"
+import { billingMode, getMembership, hasPaidAccess } from "@/lib/billing/membership"
 
 
 export async function expressInterest(receiverProfileId: string) {
-  const { profile: sender } = await requireVerifiedMember()
+  const { profile: sender, user } = await requireVerifiedMember()
+  if (billingMode()) {
+    try {
+      if (!hasPaidAccess(await getMembership(user.id))) {
+        return { error: "An active Iruvar Premium membership is required to send an interest.", upgradeRequired: true }
+      }
+    } catch {
+      return { error: "Billing status is temporarily unavailable. Please try again." }
+    }
+  }
   const supabaseAdmin = createSupabaseClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!

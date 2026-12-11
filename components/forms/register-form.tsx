@@ -12,13 +12,11 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 
 type RegisterFormValues = z.infer<typeof registerSchema>
 
 export function RegisterForm() {
   const { t } = useTranslation();
-  const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   
@@ -43,7 +41,7 @@ export function RegisterForm() {
       // Successfully registered, now redirect to email verification
       const url = new URL("/verify-email", window.location.origin)
       url.searchParams.set("email", data.email)
-      router.push(url.toString())
+      window.location.assign(url.toString())
     }
   }
 
