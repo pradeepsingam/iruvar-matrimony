@@ -120,6 +120,7 @@ export default async function HomePage() {
         </div>
       </header>
       <main id="main-content" tabIndex={-1}>
+        <div className={styles.heroBackdrop}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <Kolam className={styles.heroKolam} />
           <div className={styles.heroCopy}>
@@ -163,6 +164,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+        </div>
         <div className={styles.reassurance}>
           <ul>
             <li><ShieldCheck size={23} strokeWidth={1.5} aria-hidden="true" /><T>{"Profiles reviewed by our team"}</T></li>

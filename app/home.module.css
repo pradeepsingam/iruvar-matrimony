@@ -130,6 +130,20 @@
   transform: translateY(1px);
 }
 
+.heroBackdrop {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgb(251 248 242 / 84%), rgb(251 248 242 / 64%) 38%, rgb(251 248 242 / 32%) 70%, rgb(251 248 242 / 14%)),
+    url("/hero-wedding-background.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.heroBackdrop :is(.heroDescription, .liveCounts, .photoCaption) {
+  color: #5f4940;
+}
+
 .hero {
   position: relative;
   isolation: isolate;
@@ -738,6 +752,12 @@
 }
 
 @media (max-width: 767px) {
+  .heroBackdrop {
+    background-image:
+      linear-gradient(180deg, rgb(251 248 242 / 94%), rgb(251 248 242 / 86%) 46%, rgb(251 248 242 / 45%)),
+      url("/hero-wedding-background.webp");
+    background-position: right center;
+  }
   .headerInner {
     min-height: 88px;
     padding: 16px 24px;
