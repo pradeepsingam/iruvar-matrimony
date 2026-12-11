@@ -42,7 +42,7 @@ export function FeaturedProfilesSection({
       aria-labelledby="featured-profiles-heading"
     >
       <div className={styles.inner}>
-        <div className={styles.heading}>
+        <div data-reveal className={styles.heading}>
           <div>
             <h2 id="featured-profiles-heading"><T>{"Featured profiles"}</T></h2>
           </div>

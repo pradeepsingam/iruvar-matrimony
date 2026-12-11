@@ -1,0 +1,31 @@
+.kolam, .toranam, .lamp {
+  display: block;
+  pointer-events: none;
+}
+
+.kolam { color: #b58b4c; }
+.lamp { color: #b58b4c; }
+
+.leaf {
+  transform-origin: 0 0;
+  animation: leaf-sway 6s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+.flame {
+  transform-origin: 0 0;
+  animation: lamp-flame 3s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+@keyframes leaf-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+@keyframes lamp-flame {
+  from { opacity: 0.8; transform: scale(0.94, 0.96) rotate(-2deg); }
+  to { opacity: 1; transform: scale(1.02, 1.04) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .flame { animation: none; }
+}

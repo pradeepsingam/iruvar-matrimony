@@ -10,6 +10,8 @@ import { PublicMobileMenu } from "@/components/public/mobile-menu";
 import { HeroAuthForm } from "@/components/forms/hero-auth-form";
 import styles from "./home.module.css";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
+import { HomeMotion, MotionToggle } from "@/components/public/home-motion";
+import { BrassLamp, Kolam, Toranam } from "@/components/public/wedding-ornaments";
 
 const navigation = [
   { href: "/about", label: "About" },
@@ -85,7 +87,7 @@ export default async function HomePage() {
   const interestsExchanged = counts[1]?.count ?? 0;
 
   return (
-    <div className={styles.home}>
+    <HomeMotion className={styles.home}>
       <a href="#main-content" className={styles.skipLink}><T>{"Skip to content"}</T></a>
       <header className={styles.header}>
         {settings.announcement_enabled && settings.announcement_text && (
@@ -119,11 +121,12 @@ export default async function HomePage() {
       </header>
       <main id="main-content" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="hero-title">
+          <Kolam className={styles.heroKolam} />
           <div className={styles.heroCopy}>
-            <p className={styles.heroLocation}><span aria-hidden="true" /><T>{"Sri Lanka & overseas"}</T></p>
-            <h1 id="hero-title"><T>{"Tamil matrimony"}</T><br /><T>{"for Sri Lankans."}</T></h1>
-            <p className={styles.heroDescription}><T>{"Meet Sri Lankan Tamils in Sri Lanka and overseas. Create a profile, tell us what you’re looking for, and browse members after verification."}</T></p>
-            <div className={styles.heroActions}>
+            <p data-entrance className={styles.heroLocation}><span aria-hidden="true" /><T>{"Sri Lanka & overseas"}</T></p>
+            <h1 data-entrance id="hero-title"><T>{"Tamil matrimony"}</T><br /><T>{"for Sri Lankans."}</T></h1>
+            <p data-entrance className={styles.heroDescription}><T>{"Meet Sri Lankan Tamils in Sri Lanka and overseas. Create a profile, tell us what you’re looking for, and browse members after verification."}</T></p>
+            <div data-entrance className={styles.heroActions}>
               <a href="#begin" className={styles.primaryButton}><T>{"Create a profile"}</T><ArrowUpRight size={18} aria-hidden="true" /></a>
               <a href="#how-it-works" className={styles.textLink}><T>{"How it works"}</T><ArrowDown size={16} aria-hidden="true" /></a>
             </div>
@@ -140,7 +143,8 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-          <div className={styles.portrait}>
+          <div data-entrance className={styles.portrait}>
+            <Toranam className={styles.portraitToranam} />
             <div className={styles.photoFrame}>
               <img
                 src="/mainImage.webp"
@@ -151,7 +155,12 @@ export default async function HomePage() {
                 className={styles.couple}
               />
             </div>
-            <p className={styles.photoCaption}><span aria-hidden="true">இருவர்</span><T>{"Two people. One life together."}</T></p>
+            <BrassLamp className={styles.lampLeft} />
+            <BrassLamp className={styles.lampRight} />
+            <div className={styles.portraitFooter}>
+              <p className={styles.photoCaption}><span aria-hidden="true">இருவர்</span><T>{"Two people. One life together."}</T></p>
+              <MotionToggle className={styles.motionToggle} />
+            </div>
           </div>
         </section>
         <div className={styles.reassurance}>
@@ -170,7 +179,8 @@ export default async function HomePage() {
           className={`${styles.section} ${styles.registration}`}
           aria-labelledby="begin-title"
         >
-          <div className={styles.registrationCopy}>
+          <div data-reveal className={styles.registrationCopy}>
+            <Kolam className={styles.registrationKolam} />
             <h2 id="begin-title"><T>{"Register with Iruvar"}</T></h2>
             <p><T>{"You can register for yourself or help a family member set up a profile. You’ll complete the profile after verifying your email."}</T></p>
             <p className={styles.registrationHelp}><T>{"Need help? "}</T><Link href="/contact"><T>{"Contact us"}</T></Link>.
@@ -202,10 +212,13 @@ export default async function HomePage() {
           className={`${styles.section} ${styles.journey}`}
           aria-labelledby="journey-title"
         >
-          <h2 id="journey-title"><T>{"How it works"}</T></h2>
+          <div data-reveal className={styles.journeyHeading}>
+            <h2 id="journey-title"><T>{"How it works"}</T></h2>
+            <Kolam className={styles.journeyKolam} />
+          </div>
           <ol className={styles.steps}>
             {steps.map((step) => (
-              <li key={step.number}>
+              <li data-reveal key={step.number}>
                 <span className={styles.stepNumber}>0{step.number}</span>
                 <div>
                   <h3><T>{step.title}</T></h3>
@@ -219,7 +232,7 @@ export default async function HomePage() {
           className={`${styles.section} ${styles.faq}`}
           aria-labelledby="faq-title"
         >
-          <div>
+          <div data-reveal>
             <h2 id="faq-title"><T>{"Questions"}</T></h2>
             <Link href="/contact" className={styles.textLink}><T>{"Contact us"}</T></Link>
           </div>
@@ -280,6 +293,6 @@ export default async function HomePage() {
           </p>
         </div>
       </footer>
-    </div>
+    </HomeMotion>
   );
 }
