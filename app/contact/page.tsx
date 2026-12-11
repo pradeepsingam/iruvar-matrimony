@@ -1,8 +1,11 @@
+import { publicPageMetadata } from "@/lib/seo";
 
 import { T } from "@/components/i18n/language-provider";
 import { PublicHeader } from "@/components/public/header"
 import { PublicFooter } from "@/components/public/footer"
 import { getSiteSettings } from "@/lib/settings"
+
+export const metadata = publicPageMetadata("/contact", "Contact Iruvar", "Contact Iruvar for help with registration, email verification, your matrimony profile, or arranging contact with a potential match.");
 
 export default async function ContactPage() {
   const settings = await getSiteSettings()

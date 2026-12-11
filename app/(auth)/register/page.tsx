@@ -1,8 +1,11 @@
+import { publicPageMetadata } from "@/lib/seo";
 
 import { T } from "@/components/i18n/language-provider";
 import Link from "next/link"
 import { RegisterForm } from "@/components/forms/register-form"
 import { getSiteSettings } from "@/lib/settings"
+
+export const metadata = publicPageMetadata("/register", "Register for Tamil Matrimony", "Create your Iruvar matrimony account for yourself or a family member. Verify your email, complete your profile, and submit it for review.");
 
 export default async function RegisterPage() {
   const settings = await getSiteSettings()

@@ -1,7 +1,10 @@
+import { publicPageMetadata } from "@/lib/seo";
 
 import { T } from "@/components/i18n/language-provider";
 import { PublicHeader } from "@/components/public/header"
 import { PublicFooter } from "@/components/public/footer"
+
+export const metadata = publicPageMetadata("/terms", "Terms of Service", "Read the eligibility requirements, registration terms, and member conduct rules for using Iruvar Tamil matrimony.");
 
 export default function TermsPage() {
   return (

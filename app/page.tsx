@@ -1,3 +1,4 @@
+import { publicPageMetadata, SITE_DESCRIPTION, websiteStructuredData } from "@/lib/seo";
 
 import { T } from "@/components/i18n/language-provider";
 import Link from "next/link";
@@ -62,6 +63,8 @@ const questions = [
   },
 ];
 
+export const metadata = publicPageMetadata("/", "Sri Lankan Tamil Matrimony", SITE_DESCRIPTION);
+
 export default async function HomePage() {
   const isConnected = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -88,6 +91,10 @@ export default async function HomePage() {
 
   return (
     <HomeMotion className={styles.home}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteStructuredData).replace(/</g, "\\u003c") }}
+      />
       <a href="#main-content" className={styles.skipLink}><T>{"Skip to content"}</T></a>
       <header className={styles.header}>
         {settings.announcement_enabled && settings.announcement_text && (
@@ -125,7 +132,7 @@ export default async function HomePage() {
           <Kolam className={styles.heroKolam} />
           <div className={styles.heroCopy}>
             <p data-entrance className={styles.heroLocation}><span aria-hidden="true" /><T>{"Sri Lanka & overseas"}</T></p>
-            <h1 data-entrance id="hero-title"><T>{"Tamil matrimony"}</T><br /><T>{"for Sri Lankans."}</T></h1>
+            <h1 data-entrance id="hero-title"><T>{"Tamil matrimony"}</T>{" "}<br /><T>{"for Sri Lankans."}</T></h1>
             <p data-entrance className={styles.heroDescription}><T>{"Meet Sri Lankan Tamils in Sri Lanka and overseas. Create a profile, tell us what you’re looking for, and browse members after verification."}</T></p>
             <div data-entrance className={styles.heroActions}>
               <a href="#begin" className={styles.primaryButton}><T>{"Create a profile"}</T><ArrowUpRight size={18} aria-hidden="true" /></a>

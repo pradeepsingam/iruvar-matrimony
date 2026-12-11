@@ -1,7 +1,10 @@
+import { privatePageMetadata } from "@/lib/seo";
 
 import { T } from "@/components/i18n/language-provider";
 import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
+
+export const metadata = privatePageMetadata;
 
 export default function AuthLayout({
   children,

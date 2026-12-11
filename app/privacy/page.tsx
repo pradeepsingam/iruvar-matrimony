@@ -1,7 +1,10 @@
+import { publicPageMetadata } from "@/lib/seo";
 
 import { T } from "@/components/i18n/language-provider";
 import { PublicHeader } from "@/components/public/header"
 import { PublicFooter } from "@/components/public/footer"
+
+export const metadata = publicPageMetadata("/privacy", "Privacy Policy", "Read how Iruvar handles member contact details, profile visibility, and identity documents submitted for verification.");
 
 export default function PrivacyPage() {
   return (

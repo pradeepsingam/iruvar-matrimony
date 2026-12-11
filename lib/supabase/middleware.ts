@@ -2,6 +2,10 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
+  // Search discovery files must work without a member session or an auth network call.
+  if (request.nextUrl.pathname === "/robots.txt" || request.nextUrl.pathname === "/sitemap.xml") {
+    return NextResponse.next()
+  }
   if (request.nextUrl.pathname === "/api/stripe/webhook") return NextResponse.next()
   // The cron handler validates its own bearer secret; it does not use member cookies.
   if (request.nextUrl.pathname === "/api/cron/notifications") return NextResponse.next()

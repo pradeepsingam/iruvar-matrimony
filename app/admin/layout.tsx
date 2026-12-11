@@ -1,7 +1,10 @@
+import { privatePageMetadata } from "@/lib/seo";
 import { requireAdmin } from "@/lib/permissions"
 import { redirect } from "next/navigation"
 import { AdminSidebar } from "@/components/admin/sidebar"
 import { AdminTopbar } from "@/components/admin/topbar"
+
+export const metadata = privatePageMetadata;
 
 export default async function AdminLayout({
   children,

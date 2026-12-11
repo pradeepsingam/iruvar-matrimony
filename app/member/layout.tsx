@@ -1,7 +1,10 @@
+import { privatePageMetadata } from "@/lib/seo";
 import { getMemberProfile } from "@/lib/member-auth"
 import { getAdminRole } from "@/lib/permissions"
 import { MemberSidebar } from "@/components/member/sidebar"
 import { MemberTopbar } from "@/components/member/topbar"
+
+export const metadata = privatePageMetadata;
 
 export default async function MemberLayout({
   children,

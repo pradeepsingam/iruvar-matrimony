@@ -1,3 +1,4 @@
+import { privatePageMetadata } from "@/lib/seo";
 
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { T } from "@/components/i18n/language-provider";
@@ -5,6 +6,8 @@ import { createClient } from "@/lib/supabase/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { redirect } from "next/navigation"
 import { OnboardingWizard } from "@/components/forms/onboarding-wizard"
+
+export const metadata = privatePageMetadata;
 
 export default async function OnboardingPage() {
   const supabase = await createClient()
